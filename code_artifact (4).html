@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مذاكرتي — استوديو المذاكرة والتركيز</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F1E8',
+            card: '#FFFDF9',
+            sand: '#EDE5D7',
+            forest: {
+              DEFAULT: '#1D3D35',
+              light: '#295449',
+              soft: '#E3ECE8',
+              deep: '#132A24'
+            },
+            terra: {
+              DEFAULT: '#D85E3A',
+              hover: '#C04F2D',
+              soft: '#FBEAE4'
+            },
+            marigold: {
+              DEFAULT: '#D99B1E',
+              soft: '#FAF0D6'
+            },
+            espresso: {
+              bg: '#131210',
+              card: '#1C1A17',
+              border: '#2E2A25',
+              surface: '#24211D'
+            }
+          },
+          fontFamily: {
+            sans: ['Readex Pro', 'Cairo', 'system-ui', 'sans-serif'],
+            display: ['Readex Pro', 'Cairo', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Readex Pro', 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #F6F1E8;
+      background-image: radial-gradient(rgba(29, 61, 53, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dark body {
+      background-color: #131210;
+      background-image: radial-gradient(rgba(237, 229, 215, 0.05) 1px, transparent 1px);
+    }
+
+    /* Warm subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CFC4B2; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #3B362F; }
+
+    /* Tactile card lift */
+    .atelier-card {
+      background: #FFFDF9;
+      border: 1px solid #E5DCCD;
+      box-shadow: 0 10px 30px -18px rgba(29, 61, 53, 0.16);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .dark .atelier-card {
+      background: #1C1A17;
+      border-color: #2E2A25;
+      box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.55);
+    }
+    .atelier-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: #C9BFA9;
+      box-shadow: 0 16px 34px -18px rgba(29, 61, 53, 0.24);
+    }
+    .dark .atelier-card-hover:hover {
+      border-color: #463F36;
+    }
+
+    /* Active pill nav */
+    .nav-item.active {
+      background: #1D3D35;
+      color: #FFFDF9;
+      box-shadow: 0 8px 18px -8px rgba(29, 61, 53, 0.55);
+    }
+    .dark .nav-item.active {
+      background: #D85E3A;
+      color: #FFFDF9;
+      box-shadow: 0 8px 18px -8px rgba(216, 94, 58, 0.5);
+    }
+    .subtab-btn.active {
+      background: #1D3D35;
+      color: #FFFDF9;
+    }
+    .dark .subtab-btn.active {
+      background: #D85E3A;
+      color: #FFFDF9;
+    }
+
+    /* Sticky notes canvas patterns */
+    .board-dots {
+      background-image: radial-gradient(rgba(29, 61, 53, 0.14) 1.3px, transparent 1.3px);
+      background-size: 22px 22px;
+    }
+    .dark .board-dots {
+      background-image: radial-gradient(rgba(237, 229, 215, 0.12) 1.3px, transparent 1.3px);
+    }
+
+    /* Whiteboard patterns */
+    .wb-bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(29,61,53,0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29,61,53,0.1) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .wb-bg-dots {
+      background-image: radial-gradient(rgba(29,61,53,0.22) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .wb-bg-lines {
+      background-image: linear-gradient(to bottom, rgba(216,94,58,0.18) 1px, transparent 1px);
+      background-size: 100% 32px;
+    }
+
+    /* Flashcard 3D flip */
+    .flip-scene { perspective: 1100px; }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Draggable sticky note */
+    .sticky-note {
+      touch-action: none;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .sticky-note.dragging {
+      box-shadow: 0 22px 34px -12px rgba(29, 61, 53, 0.3);
+      transform: scale(1.03) rotate(1.2deg);
+      z-index: 50 !important;
+    }
+    .wb-tool.active {
+      background: #1D3D35;
+      color: #FFFDF9;
+    }
+    .dark .wb-tool.active {
+      background: #D85E3A;
+      color: #FFFDF9;
+    }
+
+    .toast-enter { animation: slideInToast 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes slideInToast {
+      from { transform: translateY(18px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .fade-panel { animation: fadePanel 0.26s ease-out; }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ambient-wave span {
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      border-radius: 99px;
+      background: currentColor;
+      animation: wave 1s ease-in-out infinite;
+    }
+    .ambient-wave span:nth-child(2) { animation-delay: 0.2s; }
+    .ambient-wave span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+  </style>
+</head>
+<body class="text-[#24211D] dark:text-[#F4EFE6] min-h-screen flex flex-col">
+
+  <!-- ==================== FLOATING TOP STUDIO HEADER ==================== -->
+  <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3 pb-2">
+    <div class="max-w-7xl mx-auto rounded-[24px] bg-[#FFFDF9]/90 dark:bg-[#1C1A17]/90 backdrop-blur-md border border-[#E5DCCD] dark:border-[#2E2A25] shadow-[0_12px_32px_-20px_rgba(29,61,53,0.22)] px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-forest dark:bg-terra text-[#FFFDF9] flex items-center justify-center shadow-sm relative overflow-hidden">
+          <i data-lucide="feather" class="w-5 h-5 relative z-10"></i>
+          <div class="w-5 h-5 rounded-full bg-marigold/30 absolute -bottom-1 -left-1"></div>
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-forest dark:text-[#F4EFE6]">مذاكرتي</h1>
+          <p class="text-[11px] text-[#7A7165] dark:text-[#9D9385] hidden sm:block">استوديو التركيز والتعلّم الهادئ</p>
+        </div>
+      </div>
+
+      <!-- Desktop Floating Pill Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 bg-[#F2EBE0] dark:bg-[#24211D] p-1 rounded-full border border-[#E5DCCD]/80 dark:border-[#342F28]" id="desktop-nav">
+        <button data-tab="dashboard" class="nav-item active flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] hover:text-forest dark:hover:text-white transition">
+          <i data-lucide="sun" class="w-3.5 h-3.5"></i><span>الرئيسية</span>
+        </button>
+        <button data-tab="notebook" class="nav-item flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] hover:text-forest dark:hover:text-white transition">
+          <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i><span>دفتر الذكاء</span>
+        </button>
+        <button data-tab="focus" class="nav-item flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] hover:text-forest dark:hover:text-white transition">
+          <i data-lucide="timer" class="w-3.5 h-3.5"></i><span>التركيز وواتساب</span>
+        </button>
+        <button data-tab="plan" class="nav-item flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] hover:text-forest dark:hover:text-white transition">
+          <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i><span>المنهج والجدول</span>
+        </button>
+        <button data-tab="whiteboard" class="nav-item flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] hover:text-forest dark:hover:text-white transition">
+          <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i><span>السبورة</span>
+        </button>
+        <button data-tab="notes" class="nav-item flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] hover:text-forest dark:hover:text-white transition">
+          <i data-lucide="sticky-note" class="w-3.5 h-3.5"></i><span>ستيكي نوتس</span>
+        </button>
+      </nav>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="header-timer-pill" data-tab="focus" class="tab-jump hidden items-center gap-2 px-3 py-1.5 rounded-full bg-terra text-white text-xs font-bold shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span id="header-timer-display" class="font-mono">25:00</span>
+        </button>
+        <button id="settings-btn" title="إعدادات Gemini والمزامنة" class="inline-flex items-center gap-1.5 px-3 py-1.5 h-9 rounded-full bg-[#F2EBE0] dark:bg-[#2A2621] hover:bg-[#E5DCCD] dark:hover:bg-[#36312B] text-forest dark:text-[#F4EFE6] text-xs font-semibold transition border border-[#E5DCCD]/80 dark:border-[#342F28]">
+          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-[#9A9082]"></span>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terra"></i>
+          <span class="hidden sm:inline">Gemini والمزامنة</span>
+        </button>
+        <button id="theme-toggle-btn" title="تبديل المظهر (نهاري / ليلي)" class="w-9 h-9 rounded-full bg-[#F2EBE0] dark:bg-[#2A2621] hover:bg-[#E5DCCD] dark:hover:bg-[#36312B] text-forest dark:text-marigold flex items-center justify-center transition">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button id="backup-btn" title="تصدير نسخة احتياطية" class="w-9 h-9 rounded-full bg-[#F2EBE0] dark:bg-[#2A2621] hover:bg-[#E5DCCD] dark:hover:bg-[#36312B] text-[#5C5347] dark:text-[#C8BFAF] flex items-center justify-center transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+        </button>
+        <button id="import-btn" title="استيراد نسخة احتياطية" class="hidden sm:flex w-9 h-9 rounded-full bg-[#F2EBE0] dark:bg-[#2A2621] hover:bg-[#E5DCCD] dark:hover:bg-[#36312B] text-[#5C5347] dark:text-[#C8BFAF] items-center justify-center transition">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+        </button>
+        <input type="file" id="import-file-input" accept=".json" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-24 lg:pb-12">
+
+    <!-- ==================== TAB 1: DASHBOARD (BENTO ATELIER) ==================== -->
+    <section id="tab-dashboard" class="tab-panel fade-panel space-y-5">
+      <!-- Top Bento Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Editorial Hero Card -->
+        <div class="lg:col-span-7 rounded-[28px] bg-gradient-to-bl from-[#1D3D35] via-[#224A40] to-[#163029] text-[#FAF6EE] p-6 sm:p-7 relative overflow-hidden shadow-lg flex flex-col justify-between min-h-[220px]">
+          <div class="absolute -left-16 -top-16 w-56 h-56 rounded-full bg-terra/25 blur-2xl pointer-events-none"></div>
+          <div class="absolute left-12 -bottom-20 w-52 h-52 rounded-full bg-marigold/20 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[11px] font-medium text-[#E9DFC9] mb-3">
+                <i data-lucide="sparkles" class="w-3 h-3 text-marigold"></i>
+                <span id="today-date-label">مساء الخير، استعد لجلسة مذاكرة هادئة</span>
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold leading-snug tracking-tight">كل خطوة صغيرة بتقرّبك<br/>من هدفك الكبير.</h2>
+            </div>
+            <div class="hidden sm:flex flex-col items-center justify-center w-24 h-24 rounded-3xl bg-white/10 backdrop-blur border border-white/15 shrink-0">
+              <span class="text-2xl font-bold font-mono text-marigold" id="hero-focus-mins">45</span>
+              <span class="text-[10px] text-[#DCE6E1] mt-0.5">دقيقة اليوم</span>
+            </div>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2.5 mt-6">
+            <button data-tab="focus" class="tab-jump inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terra hover:bg-terra-hover text-white text-xs sm:text-sm font-semibold shadow-md transition">
+              <i data-lucide="play" class="w-4 h-4"></i>ابدأ جلسة تركيز
+            </button>
+            <button data-tab="notebook" class="tab-jump inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/12 hover:bg-white/20 text-[#FAF6EE] border border-white/15 text-xs sm:text-sm font-semibold transition">
+              <i data-lucide="book-open-text" class="w-4 h-4"></i>افتح دفتر الذكاء
+            </button>
+            <button data-tab="whiteboard" class="tab-jump inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/12 hover:bg-white/20 text-[#FAF6EE] border border-white/15 text-xs sm:text-sm font-semibold transition">
+              <i data-lucide="pen-tool" class="w-4 h-4"></i>السبورة
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Right KPIs -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="atelier-card atelier-card-hover rounded-[24px] p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#7A7165] dark:text-[#9D9385]">إنجاز المنهج</span>
+              <span class="w-8 h-8 rounded-full bg-forest-soft dark:bg-forest/40 text-forest dark:text-[#9FD3C0] flex items-center justify-center"><i data-lucide="check-check" class="w-4 h-4"></i></span>
+            </div>
+            <div class="my-2">
+              <div class="text-3xl font-bold text-forest dark:text-[#F4EFE6]"><span id="kpi-progress-pct">0</span>%</div>
+              <p class="text-[11px] text-[#7A7165] dark:text-[#9D9385] mt-0.5" id="kpi-lessons-text">0 من 0 درس</p>
+            </div>
+            <div class="h-2 bg-[#EDE5D7] dark:bg-[#2A2621] rounded-full overflow-hidden">
+              <div id="kpi-progress-bar" class="h-full bg-forest dark:bg-[#66B29B] rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-[24px] bg-terra-soft dark:bg-[#2E1E19] border border-[#F2CFC2] dark:border-[#4A2E25] p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#9A4228] dark:text-[#F2B5A2]">أقرب امتحان</span>
+              <span class="w-8 h-8 rounded-full bg-terra text-white flex items-center justify-center"><i data-lucide="flame" class="w-4 h-4"></i></span>
+            </div>
+            <div class="my-2">
+              <div class="text-2xl sm:text-3xl font-bold text-[#9A4228] dark:text-[#FBEAE4]" id="kpi-exam-days">—</div>
+              <p class="text-[11px] text-[#A8563E] dark:text-[#E5B8AA] mt-0.5 truncate" id="kpi-exam-name">أضف موعد امتحان</p>
+            </div>
+            <button data-tab="plan" class="tab-jump text-right text-[11px] font-semibold text-terra dark:text-[#F2B5A2] hover:underline">عرض خطة الامتحانات ←</button>
+          </div>
+
+          <div class="rounded-[24px] bg-marigold-soft dark:bg-[#2B2415] border border-[#EED9A4] dark:border-[#473B21] p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#8C620D] dark:text-[#F1CE83]">الهدف اليومي</span>
+              <span class="w-8 h-8 rounded-full bg-marigold text-white flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></span>
+            </div>
+            <div class="my-2">
+              <div class="text-2xl font-bold text-[#6E4D08] dark:text-[#FAF0D6]"><span id="kpi-focus-mins">0</span><span class="text-xs font-medium opacity-75"> / <span id="kpi-goal-mins">120</span> د</span></div>
+            </div>
+            <div class="h-2 bg-white/70 dark:bg-[#3A311D] rounded-full overflow-hidden">
+              <div id="kpi-focus-bar" class="h-full bg-marigold rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="atelier-card atelier-card-hover rounded-[24px] p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#7A7165] dark:text-[#9D9385]">مكتبتك</span>
+              <span class="w-8 h-8 rounded-full bg-[#EFE9F6] dark:bg-[#2A2334] text-[#6B5B95] dark:text-[#C5B9E5] flex items-center justify-center"><i data-lucide="library" class="w-4 h-4"></i></span>
+            </div>
+            <div class="my-2">
+              <div class="text-2xl font-bold text-[#24211D] dark:text-[#F4EFE6]"><span id="kpi-sources-count">0</span> <span class="text-xs font-medium text-[#7A7165]">مصادر</span></div>
+              <p class="text-[11px] text-[#7A7165] dark:text-[#9D9385] mt-0.5"><span id="kpi-notes-count">0</span> نوت • <span id="kpi-cards-count">0</span> بطاقة</p>
+            </div>
+            <button data-tab="notes" class="tab-jump text-right text-[11px] font-semibold text-forest dark:text-[#9FD3C0] hover:underline">افتح الملاحظات ←</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Bento Row: Chart + Today Tasks -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 atelier-card rounded-[28px] p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-base text-forest dark:text-[#F4EFE6]">إيقاع تركيزك الأسبوعي</h3>
+              <p class="text-xs text-[#7A7165] dark:text-[#9D9385]">تُضاف دقائقك تلقائياً مع كل جلسة منجزة</p>
+            </div>
+            <button id="log-quick-session-btn" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-forest-soft dark:bg-[#2A3A35] text-forest dark:text-[#A4D8C6] hover:opacity-90 transition">+ تسجيل 25 دقيقة</button>
+          </div>
+          <div class="relative h-60">
+            <canvas id="weekly-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 atelier-card rounded-[28px] p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-base text-forest dark:text-[#F4EFE6]">قائمة مهام اليوم</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest-soft dark:bg-[#2A3A35] text-forest dark:text-[#A4D8C6]" id="tasks-counter">0/0</span>
+          </div>
+          <form id="quick-task-form" class="flex gap-2 mb-3">
+            <input type="text" id="quick-task-input" placeholder="اكتبي مهمة جديدة..." class="flex-1 min-w-0 px-4 py-2.5 rounded-2xl text-xs bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-forest dark:focus:ring-terra" />
+            <button type="submit" class="px-4 py-2.5 rounded-2xl bg-forest dark:bg-terra hover:opacity-90 text-white text-sm font-bold transition">+</button>
+          </form>
+          <ul id="quick-tasks-list" class="space-y-2 overflow-y-auto max-h-52 flex-1 pl-1"></ul>
+        </div>
+      </div>
+
+      <!-- Third Bento Row: Upcoming Co-focus & Daily Tip -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-7 atelier-card rounded-[28px] p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="font-bold text-base text-forest dark:text-[#F4EFE6] flex items-center gap-2">
+              <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i>جلسات التركيز المشترك القادمة
+            </h3>
+            <button data-tab="focus" class="tab-jump text-xs font-semibold text-terra hover:underline">+ جدولة جلسة</button>
+          </div>
+          <div id="dashboard-sessions-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="md:col-span-5 rounded-[28px] bg-[#EDE5D7] dark:bg-[#23201C] border border-[#DFD4C2] dark:border-[#353028] p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-forest dark:text-marigold mb-2.5">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>فكرة مذاكرة ذكية
+            </span>
+            <p id="daily-tip-text" class="text-sm font-medium leading-relaxed text-[#2D2924] dark:text-[#EFE9DE]">طريقة الاسترجاع النشط (Active Recall): بعد قراءة كل صفحة، أغلقي الكتاب واسألي نفسك 3 أسئلة من ذاكرتك ثم راجعي البطاقات.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#D8CCB8] dark:border-[#353028]">
+            <button id="next-tip-btn" class="text-xs font-bold text-forest dark:text-marigold hover:underline">فكرة أخرى ↻</button>
+            <button data-tab="notes" class="tab-jump text-xs font-semibold text-terra hover:underline">دوّنيها في ستيكي نوت ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NOTEBOOK LM WORKSPACE ==================== -->
+    <section id="tab-notebook" class="tab-panel fade-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-forest dark:text-[#F4EFE6]">دفتر الذكاء (Notebook)</h2>
+          <p class="text-xs sm:text-sm text-[#7A7165] dark:text-[#9D9385] mt-0.5">ارفعي مصادر دروسك، واسأليها مباشرة مع استشهادات وملخص صوتي وبطاقات واختبارات.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="add-source-modal-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest dark:bg-terra hover:opacity-95 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i>إضافة مصدر
+          </button>
+          <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFFDF9] dark:bg-[#24211D] border border-[#DFD4C2] dark:border-[#342F28] text-xs sm:text-sm font-semibold transition hover:border-forest">
+            <i data-lucide="file-up" class="w-4 h-4 text-terra"></i><span>رفع ملف</span>
+            <input type="file" id="upload-source-file" accept=".txt,.md,.csv,.json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- Sources Panel -->
+        <div class="xl:col-span-4 atelier-card rounded-[26px] p-4 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-bold text-sm text-forest dark:text-[#F4EFE6] flex items-center gap-2">
+              <i data-lucide="files" class="w-4 h-4 text-terra"></i>المصادر (<span id="sources-active-count">0</span> مفعّل)
+            </h3>
+            <button id="toggle-all-sources-btn" class="text-xs font-semibold text-forest dark:text-marigold hover:underline">تحديد الكل</button>
+          </div>
+          <div id="sources-list" class="space-y-2.5 max-h-[440px] overflow-y-auto pl-1"></div>
+        </div>
+
+        <!-- Studio Panel -->
+        <div class="xl:col-span-8 atelier-card rounded-[26px] overflow-hidden flex flex-col">
+          <div class="flex flex-wrap gap-1.5 p-2.5 border-b border-[#E5DCCD] dark:border-[#2E2A25] bg-[#F2EBE0]/60 dark:bg-[#24211D]/60">
+            <button data-nb-tab="chat" class="subtab-btn active px-3.5 py-2 rounded-full text-xs font-semibold transition inline-flex items-center gap-1.5">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>محادثة
+            </button>
+            <button data-nb-tab="guide" class="subtab-btn px-3.5 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] transition inline-flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>دليل المذاكرة
+            </button>
+            <button data-nb-tab="audio" class="subtab-btn px-3.5 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] transition inline-flex items-center gap-1.5">
+              <i data-lucide="headphones" class="w-3.5 h-3.5"></i>ملخص صوتي
+            </button>
+            <button data-nb-tab="flashcards" class="subtab-btn px-3.5 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] transition inline-flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>بطاقات
+            </button>
+            <button data-nb-tab="quiz" class="subtab-btn px-3.5 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] transition inline-flex items-center gap-1.5">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>اختبار
+            </button>
+          </div>
+
+          <!-- Chat -->
+          <div id="nb-view-chat" class="nb-view p-4 sm:p-5 flex flex-col h-[500px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap gap-2">
+              <button class="nb-prompt-chip text-xs px-3 py-1.5 rounded-full bg-forest-soft dark:bg-[#243631] text-forest dark:text-[#A4D8C6] font-semibold hover:opacity-85 transition" data-prompt="لخّص أهم النقاط من المصادر المحددة">تلخيص شامل</button>
+              <button class="nb-prompt-chip text-xs px-3 py-1.5 rounded-full bg-terra-soft dark:bg-[#33221D] text-terra dark:text-[#F2B5A2] font-semibold hover:opacity-85 transition" data-prompt="استخرج أهم المصطلحات والتعريفات">المصطلحات والتعريفات</button>
+              <button class="nb-prompt-chip text-xs px-3 py-1.5 rounded-full bg-marigold-soft dark:bg-[#302816] text-[#8C620D] dark:text-[#F1CE83] font-semibold hover:opacity-85 transition" data-prompt="اعطني أسئلة متوقعة للامتحان مع الإجابات">أسئلة متوقعة</button></div>
+              <button type="button" id="nb-gemini-status-btn" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] text-forest dark:text-marigold hover:opacity-85 transition">⚙ إعداد Gemini</button>
+            </div>
+            <div id="nb-chat-messages" class="flex-1 overflow-y-auto space-y-3 pl-1 mb-3"></div>
+            <form id="nb-chat-form" class="flex gap-2">
+              <input type="text" id="nb-chat-input" placeholder="اسألي أي سؤال مبني على مصادرك المفعّلة..." class="flex-1 min-w-0 px-4 py-2.5 rounded-full text-xs sm:text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-forest dark:focus:ring-terra" />
+              <button type="submit" class="px-5 py-2.5 rounded-full bg-forest dark:bg-terra hover:opacity-95 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                <i data-lucide="send" class="w-4 h-4"></i>إرسال
+              </button>
+            </form>
+          </div>
+
+          <!-- Guide -->
+          <div id="nb-view-guide" class="nb-view hidden p-5 space-y-4 max-h-[500px] overflow-y-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-forest dark:text-[#F4EFE6]">دليل المذاكرة المولّد من المصادر المفعّلة</h4>
+              <div class="flex gap-2">
+                <button id="refresh-guide-btn" class="px-3.5 py-1.5 rounded-full bg-forest dark:bg-terra text-white text-xs font-semibold">تحديث</button>
+                <button id="save-guide-note-btn" class="px-3.5 py-1.5 rounded-full bg-marigold text-[#1D1B17] text-xs font-bold">📌 حفظ في النوت</button>
+                <button id="copy-guide-btn" class="px-3.5 py-1.5 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] text-xs font-semibold">نسخ</button>
+              </div>
+            </div>
+            <div id="nb-guide-content" class="space-y-4 text-sm leading-relaxed"></div>
+          </div>
+
+          <!-- Audio -->
+          <div id="nb-view-audio" class="nb-view hidden p-5 space-y-5 max-h-[500px] overflow-y-auto">
+            <div class="rounded-[24px] bg-gradient-to-bl from-[#1D3D35] to-[#132924] text-[#FAF6EE] p-6 text-center space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-medium bg-white/10 px-3 py-1 rounded-full">
+                <i data-lucide="radio" class="w-3.5 h-3.5 text-marigold"></i>نظرة صوتية (Audio Overview)
+              </div>
+              <h4 class="text-lg font-bold">بودكاست مراجعة المصادر المحددة</h4>
+              <p class="text-xs text-[#D5E1DC] max-w-md mx-auto">استمعي لملخص حواري سريع ومرتب بصوت المتصفح أثناء الراحة أو المشي.</p>
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button id="audio-play-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-marigold hover:opacity-95 text-[#1D1B17] font-bold text-xs sm:text-sm transition">
+                  <i data-lucide="play" class="w-4 h-4"></i>تشغيل الملخص
+                </button>
+                <button id="audio-pause-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">
+                  <i data-lucide="pause" class="w-4 h-4"></i>إيقاف مؤقت
+                </button>
+                <button id="audio-stop-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">
+                  <i data-lucide="square" class="w-4 h-4"></i>إنهاء
+                </button>
+              </div>
+              <div class="flex items-center justify-center gap-3 text-xs text-[#DCE6E1]">
+                <span>السرعة:</span>
+                <select id="audio-rate" class="bg-white/15 text-white rounded-full px-3 py-1 text-xs border border-white/20 focus:outline-none">
+                  <option value="0.85" class="text-slate-900">0.85x</option>
+                  <option value="1" selected class="text-slate-900">1.0x</option>
+                  <option value="1.25" class="text-slate-900">1.25x</option>
+                  <option value="1.5" class="text-slate-900">1.5x</option>
+                </select>
+                <span id="audio-status" class="text-marigold font-semibold">جاهز</span>
+              </div>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]">
+              <h5 class="text-xs font-bold text-[#7A7165] mb-2">نص الحوار الصوتي</h5>
+              <div id="audio-script-box" class="space-y-2.5 text-sm leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- Flashcards -->
+          <div id="nb-view-flashcards" class="nb-view hidden p-5 space-y-4 max-h-[540px] overflow-y-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-forest dark:text-[#F4EFE6]">بطاقات الاسترجاع النشط (<span id="fc-counter">0 / 0</span>)</div>
+              <div class="flex flex-wrap gap-2">
+                <button id="fc-generate-btn" class="px-3.5 py-1.5 rounded-full bg-forest dark:bg-[#295449] text-white text-xs font-semibold">توليد من المصادر</button>
+                <button id="fc-add-btn" class="px-3.5 py-1.5 rounded-full bg-terra text-white text-xs font-semibold">+ بطاقة جديدة</button>
+              </div>
+            </div>
+            <div class="flip-scene h-56 w-full max-w-xl mx-auto cursor-pointer" id="flashcard-stage">
+              <div class="flip-card" id="flashcard-inner">
+                <div class="flip-face bg-[#F8F3EA] dark:bg-[#26231F] border-2 border-[#DFD4C2] dark:border-[#3B362F] rounded-[26px] p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                  <span class="text-xs font-semibold text-terra mb-2">السؤال / المصطلح (اضغطي للقلب)</span>
+                  <p id="fc-front-text" class="text-lg font-bold text-forest dark:text-[#F4EFE6]"></p>
+                  <span id="fc-tag-badge" class="mt-3 text-[11px] px-3 py-0.5 rounded-full bg-forest-soft dark:bg-forest/50 text-forest dark:text-[#A4D8C6] font-semibold"></span>
+                </div>
+                <div class="flip-face flip-back bg-[#E8F0EC] dark:bg-[#1D2D28] border-2 border-[#C1D5CC] dark:border-[#2E4A41] rounded-[26px] p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                  <span class="text-xs font-semibold text-forest dark:text-[#9FD3C0] mb-2">الإجابة / الشرح</span>
+                  <p id="fc-back-text" class="text-base font-medium leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button id="fc-prev-btn" class="px-3.5 py-2 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] text-xs font-semibold">السابقة</button>
+              <button id="fc-review-btn" class="px-4 py-2 rounded-full bg-marigold-soft dark:bg-[#3A3018] text-[#8C620D] dark:text-[#F1CE83] text-xs font-bold">تحتاج مراجعة</button>
+              <button id="fc-master-btn" class="px-4 py-2 rounded-full bg-forest-soft dark:bg-[#1D352E] text-forest dark:text-[#9FD3C0] text-xs font-bold">حفظتها</button>
+              <button id="fc-next-btn" class="px-3.5 py-2 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] text-xs font-semibold">التالية</button>
+              <button id="fc-delete-btn" class="px-3.5 py-2 rounded-full bg-terra-soft dark:bg-[#36201B] text-terra text-xs font-semibold">حذف</button>
+            </div>
+            <p class="text-center text-xs text-[#7A7165]">محفوظ: <span id="fc-mastered-count" class="font-bold text-forest dark:text-[#9FD3C0]">0</span> • للمراجعة: <span id="fc-pending-count" class="font-bold text-marigold">0</span></p>
+          </div>
+
+          <!-- Quiz -->
+          <div id="nb-view-quiz" class="nb-view hidden p-5 space-y-4 max-h-[540px] overflow-y-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-forest dark:text-[#F4EFE6]">اختبار سريع من مصادرك</h4>
+                <p class="text-xs text-[#7A7165]">اختاري الإجابة الصحيحة وتحققّي من مستواك فوراً</p>
+              </div>
+              <button id="quiz-generate-btn" class="px-4 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-semibold">توليد اختبار جديد</button>
+            </div>
+            <div id="quiz-container" class="space-y-4"></div>
+            <div id="quiz-score-banner" class="hidden p-4 rounded-2xl bg-forest-soft dark:bg-[#1E352E] border border-[#C1D5CC] dark:border-[#2E4A41] text-center font-bold text-forest dark:text-[#A4D8C6]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FOCUS & WHATSAPP CO-FOCUS ==================== -->
+    <section id="tab-focus" class="tab-panel fade-panel hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-forest dark:text-[#F4EFE6]">التركيز والتركيز المشترك</h2>
+        <p class="text-xs sm:text-sm text-[#7A7165] dark:text-[#9D9385] mt-0.5">ركّزي مع تايمر بومودورو وأصوات هادئة، أو ابعتي دعوة مذاكرة مشتركة لأي جهة اتصال على واتساب.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Timer Card -->
+        <div class="lg:col-span-5 atelier-card rounded-[32px] p-6 text-center space-y-5">
+          <div class="inline-flex bg-[#F2EBE0] dark:bg-[#24211D] p-1 rounded-full gap-1 border border-[#E5DCCD] dark:border-[#342F28]">
+            <button data-mode="pomodoro" class="timer-mode-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF9] dark:bg-terra text-forest dark:text-white shadow-sm transition">25 د</button>
+            <button data-mode="deep" class="timer-mode-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#6E6458] dark:text-[#C8BFAF] transition">50 د</button>
+            <button data-mode="break" class="timer-mode-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#6E6458] dark:text-[#C8BFAF] transition">راحة 5</button>
+            <button data-mode="longbreak" class="timer-mode-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#6E6458] dark:text-[#C8BFAF] transition">راحة 15</button>
+          </div>
+
+          <div class="relative w-56 h-56 mx-auto flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="96" fill="none" stroke="currentColor" stroke-width="11" class="text-[#EDE5D7] dark:text-[#2A2621]" />
+              <circle id="timer-ring" cx="110" cy="110" r="96" fill="none" stroke="#1D3D35" stroke-width="11" stroke-linecap="round" stroke-dasharray="603.186" stroke-dashoffset="0" class="transition-all duration-500" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timer-label" class="text-xs font-bold text-terra mb-1">وقت التركيز</span>
+              <span id="timer-display" class="text-5xl font-bold font-mono tracking-tight text-forest dark:text-[#F4EFE6]">25:00</span>
+              <span id="timer-session-tag" class="text-[11px] text-[#7A7165] mt-1.5">الجلسة #1</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 max-w-xs mx-auto">
+            <label class="text-xs font-semibold text-[#7A7165] shrink-0">المادة:</label>
+            <select id="timer-subject-select" class="flex-1 px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] focus:outline-none"></select>
+          </div>
+
+          <div class="flex items-center justify-center gap-3">
+            <button id="timer-start-btn" class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-forest dark:bg-terra hover:opacity-95 text-white font-bold text-sm shadow-md transition">
+              <i data-lucide="play" class="w-4 h-4"></i><span>ابدأ</span>
+            </button>
+            <button id="timer-reset-btn" class="w-11 h-11 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] hover:opacity-90 flex items-center justify-center transition" title="إعادة ضبط">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+            <button id="timer-finish-btn" class="w-11 h-11 rounded-full bg-forest-soft dark:bg-[#1E352E] text-forest dark:text-[#9FD3C0] hover:opacity-90 flex items-center justify-center transition" title="تسجيل الجلسة كمكتملة">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Ambient -->
+          <div class="pt-4 border-t border-[#E5DCCD] dark:border-[#2E2A25] space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF]">
+              <span class="flex items-center gap-1.5"><i data-lucide="volume-2" class="w-3.5 h-3.5 text-forest dark:text-marigold"></i>أصوات مريحة</span>
+              <input type="range" id="ambient-volume" min="0" max="1" step="0.05" value="0.3" class="w-24 accent-[#1D3D35] dark:accent-[#D85E3A]" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-sound="none" class="ambient-btn py-2 rounded-full text-xs font-bold bg-forest dark:bg-terra text-white transition">صامت</button>
+              <button data-sound="rain" class="ambient-btn py-2 rounded-full text-xs font-bold bg-[#F2EBE0] dark:bg-[#2A2621] transition">مطر هادئ</button>
+              <button data-sound="brown" class="ambient-btn py-2 rounded-full text-xs font-bold bg-[#F2EBE0] dark:bg-[#2A2621] transition">ضوضاء بنية</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FIXED & UPGRADED WHATSAPP CO-FOCUS -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="atelier-card rounded-[32px] p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-base text-forest dark:text-[#F4EFE6] flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-full bg-[#25D366]/15 text-[#128C7E] dark:text-[#4DE082] flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+                  التركيز المشترك عبر واتساب
+                </h3>
+                <p class="text-xs text-[#7A7165] dark:text-[#9D9385] mt-1">أضيفي رقم زميلتك (يدعم الأرقام المصرية المحلية مثل <code class="px-1 rounded bg-[#F2EBE0] dark:bg-[#2A2621]" dir="ltr">010...</code> ويحوّلها تلقائياً لصيغة واتساب الدولية).</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="pick-device-contact-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#F2EBE0] dark:bg-[#2A2621] hover:opacity-85 transition inline-flex items-center gap-1">
+                  <i data-lucide="contact" class="w-3.5 h-3.5"></i>من الهاتف
+                </button>
+                <button type="button" id="add-contact-toggle-btn" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#128C7E] hover:bg-[#0F766A] text-white transition">+ إضافة رقم</button>
+              </div>
+            </div>
+
+            <!-- Add / Edit contact form -->
+            <form id="contact-form" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]">
+              <input type="hidden" id="contact-edit-id" value="" />
+              <div class="sm:col-span-4">
+                <label class="text-[10px] font-bold text-[#7A7165] block mb-1">الاسم</label>
+                <input type="text" id="contact-name-input" placeholder="مثال: سارة أحمد" required class="w-full px-3 py-2 rounded-xl text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-[#128C7E]" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="text-[10px] font-bold text-[#7A7165] block mb-1">كود الدولة</label>
+                <select id="contact-country-input" class="w-full px-2.5 py-2 rounded-xl text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28]">
+                  <option value="20" selected>🇪🇬 مصر (+20)</option>
+                  <option value="966">🇸🇦 السعودية (+966)</option>
+                  <option value="971">🇦🇪 الإمارات (+971)</option>
+                  <option value="965">🇰🇼 الكويت (+965)</option>
+                  <option value="962">🇯🇴 الأردن (+962)</option>
+                  <option value="">دولي آخر</option>
+                </select>
+              </div>
+              <div class="sm:col-span-5">
+                <label class="text-[10px] font-bold text-[#7A7165] block mb-1">رقم الواتساب</label>
+                <input type="tel" id="contact-phone-input" placeholder="01012345678" required dir="ltr" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-[#128C7E]" />
+              </div>
+              <div class="sm:col-span-12 flex items-center justify-between gap-2 pt-1">
+                <span id="phone-preview-hint" class="text-[11px] text-[#128C7E] dark:text-[#4DE082] font-mono"></span>
+                <div class="flex gap-2">
+                  <button type="button" id="cancel-contact-btn" class="px-3 py-1.5 rounded-full bg-[#EDE5D7] dark:bg-[#2E2A25] text-xs font-semibold">إلغاء</button>
+                  <button type="submit" class="px-4 py-1.5 rounded-full bg-[#128C7E] hover:bg-[#0F766A] text-white text-xs font-bold">حفظ جهة الاتصال</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Contact Chips -->
+            <div>
+              <label class="text-xs font-bold text-[#5C5347] dark:text-[#C8BFAF] block mb-2">اختاري شريك المذاكرة:</label>
+              <div id="contacts-grid" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Session Scheduler -->
+            <form id="cofocus-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="sm:col-span-2">
+                <label class="text-[11px] font-semibold text-[#7A7165] block mb-1">المادة / هدف الجلسة</label>
+                <input type="text" id="cofocus-topic" placeholder="مثال: مراجعة فصل الخلية وحل 20 سؤال" required class="w-full px-4 py-2.5 rounded-2xl text-xs sm:text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-[#128C7E]" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-[#7A7165] block mb-1">التاريخ</label>
+                <input type="date" id="cofocus-date" required class="w-full px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-semibold text-[#7A7165] block mb-1">الساعة</label>
+                  <input type="time" id="cofocus-time" required class="w-full px-3 py-2.5 rounded-2xl text-xs sm:text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-[#7A7165] block mb-1">المدة</label>
+                  <select id="cofocus-duration" class="w-full px-2.5 py-2.5 rounded-2xl text-xs bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]">
+                    <option value="25">25 د</option>
+                    <option value="50" selected>50 د</option>
+                    <option value="90">90 د</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap gap-2 pt-1">
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#128C7E] hover:bg-[#0F766A] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <i data-lucide="calendar-plus" class="w-4 h-4"></i>جدولة وفتح معاينة دعوة واتساب
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Scheduled Sessions -->
+          <div class="atelier-card rounded-[28px] p-5 space-y-3">
+            <h3 class="font-bold text-sm text-forest dark:text-[#F4EFE6] flex items-center gap-2">
+              <i data-lucide="users" class="w-4 h-4 text-terra"></i>الغرف المجدولة
+            </h3>
+            <div id="cofocus-sessions-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Live Room -->
+          <div class="flex flex-col sm:flex-row gap-2 p-3.5 rounded-2xl bg-[#EDE5D7]/60 dark:bg-[#24211D] border border-[#DFD4C2] dark:border-[#342F28]">
+            <input type="text" id="join-room-code-input" placeholder="عندك كود غرفة من صديقتك؟ (مثال: MOZ-482)" dir="ltr" class="flex-1 px-3.5 py-2 rounded-full text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28] text-center font-mono uppercase" />
+            <button type="button" id="join-by-code-btn" class="px-4 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold shrink-0">انضمام بالكود</button>
+          </div>
+          <div id="active-cofocus-room" class="hidden rounded-[28px] bg-gradient-to-bl from-[#1D3D35] to-[#128C7E] text-white p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="ambient-wave text-marigold"><span></span><span></span><span></span></span>
+                <span class="font-bold text-sm">غرفة نشطة: <span id="room-title-text"></span></span>
+              </div>
+              <div class="flex items-center gap-1.5"><button id="copy-active-room-link-btn" class="px-3 py-1 rounded-full bg-marigold text-[#1D1B17] text-xs font-bold hover:opacity-95 inline-flex items-center gap-1"><i data-lucide="link" class="w-3 h-3"></i>نسخ رابط الدخول</button><button id="leave-room-btn" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-xs font-semibold">مغادرة</button></div>
+            </div>
+            <div id="room-participants" class="flex flex-wrap gap-2"></div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button class="room-react-btn px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-xs font-semibold" data-msg="عاش يا بطلة! كمّلي 💪">💪 عاش</button>
+              <button class="room-react-btn px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-xs font-semibold" data-msg="فاضل شوية ونخلص ⏱️">⏱️ فاضل شوية</button>
+              <button class="room-react-btn px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-xs font-semibold" data-msg="بريك 5 دقايق؟ ☕">☕ بريك؟</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-white/10 rounded-full px-3 py-1.5">
+              <span id="room-sync-status">وضع محلي — اربطي Firebase للمزامنة الحية</span>
+              <span id="room-ambient-sync-badge" class="font-bold text-marigold">الصوت: صامت</span>
+            </div>
+            <div id="room-feed" class="text-xs bg-black/20 rounded-2xl p-3 max-h-24 overflow-y-auto space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CURRICULUM, SCHEDULE & EXAMS ==================== -->
+    <section id="tab-plan" class="tab-panel fade-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-forest dark:text-[#F4EFE6]">المنهج والجدول والخطط</h2>
+          <p class="text-xs sm:text-sm text-[#7A7165] dark:text-[#9D9385] mt-0.5">قسّمي منهجك لدروس صغيرة، نظّمي أسبوعك، وتابعي العد التنازلي للامتحانات.</p>
+        </div>
+        <div class="flex gap-1 bg-[#EDE5D7] dark:bg-[#24211D] p-1 rounded-full border border-[#DFD4C2] dark:border-[#342F28]">
+          <button data-plan-tab="curriculum" class="plan-subtab subtab-btn active px-4 py-2 rounded-full text-xs font-semibold transition">المنهج</button>
+          <button data-plan-tab="schedule" class="plan-subtab subtab-btn px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] transition">الجدول</button>
+          <button data-plan-tab="exams" class="plan-subtab subtab-btn px-4 py-2 rounded-full text-xs font-semibold text-[#5C5347] dark:text-[#C8BFAF] transition">الامتحانات</button>
+        </div>
+      </div>
+
+      <div id="plan-view-curriculum" class="plan-view space-y-4">
+        <div class="atelier-card rounded-[24px] p-4">
+          <form id="add-subject-form" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="subject-name-input" placeholder="اسم المادة الجديدة (مثال: الكيمياء العضوية)" required class="flex-1 px-4 py-2.5 rounded-full text-xs sm:text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] focus:outline-none" />
+            <input type="color" id="subject-color-input" value="#1D3D35" class="w-12 h-10 rounded-full border border-[#DFD4C2] cursor-pointer bg-white" title="لون المادة" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-forest dark:bg-terra text-white text-xs sm:text-sm font-bold">+ إضافة مادة</button>
+          </form>
+        </div>
+        <div id="curriculum-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div id="plan-view-schedule" class="plan-view hidden space-y-4">
+        <div class="atelier-card rounded-[24px] p-4">
+          <form id="add-schedule-form" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <select id="sched-day" class="px-3 py-2 rounded-full text-xs font-semibold bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]">
+              <option value="السبت">السبت</option><option value="الأحد">الأحد</option><option value="الإثنين">الإثنين</option><option value="الثلاثاء">الثلاثاء</option><option value="الأربعاء">الأربعاء</option><option value="الخميس">الخميس</option><option value="الجمعة">الجمعة</option>
+            </select>
+            <input type="time" id="sched-time" value="17:00" required class="px-3 py-2 rounded-full text-xs bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+            <input type="text" id="sched-title" placeholder="المادة / الحصة" required class="px-3 py-2 rounded-full text-xs bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] col-span-2 sm:col-span-1" />
+            <select id="sched-duration" class="px-3 py-2 rounded-full text-xs font-semibold bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]">
+              <option value="45 د">45 دقيقة</option><option value="1 ساعة" selected>1 ساعة</option><option value="1.5 ساعة">1.5 ساعة</option><option value="2 ساعة">2 ساعة</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold col-span-2 sm:col-span-1">+ إضافة</button>
+          </form>
+        </div>
+        <div id="weekly-schedule-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3"></div>
+      </div>
+
+      <div id="plan-view-exams" class="plan-view hidden space-y-4">
+        <div class="atelier-card rounded-[24px] p-4">
+          <form id="add-exam-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input type="text" id="exam-title-input" placeholder="اسم الامتحان أو التسليم" required class="sm:col-span-2 px-4 py-2.5 rounded-full text-xs sm:text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+            <input type="date" id="exam-date-input" required class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+            <button type="submit" class="px-4 py-2.5 rounded-full bg-terra text-white text-xs sm:text-sm font-bold">+ إضافة موعد</button>
+          </form>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="exams-list"></div>
+        <div class="atelier-card rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-bold text-sm text-forest dark:text-[#F4EFE6]">هدف المذاكرة اليومي (بالدقائق)</h4>
+            <p class="text-xs text-[#7A7165]">يظهر في بطاقة الهدف على الصفحة الرئيسية</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="number" id="daily-goal-input" min="15" max="720" step="15" class="w-24 px-3 py-2 rounded-full text-sm font-bold text-center bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+            <button id="save-goal-btn" class="px-5 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold">حفظ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: WHITEBOARD ==================== -->
+    <section id="tab-whiteboard" class="tab-panel fade-panel hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-forest dark:text-[#F4EFE6]">السبورة التفاعلية</h2>
+          <p class="text-xs sm:text-sm text-[#7A7165] dark:text-[#9D9385]">ارسمي خرائط ذهنية أو معادلات واحفظيها كصورة PNG.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="wb-undo-btn" class="px-3.5 py-2 rounded-full bg-[#FFFDF9] dark:bg-[#24211D] border border-[#DFD4C2] dark:border-[#342F28] text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i>تراجع</button>
+          <button id="wb-clear-btn" class="px-3.5 py-2 rounded-full bg-terra-soft dark:bg-[#36201B] text-terra text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>مسح</button>
+          <button id="wb-save-btn" class="px-4 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i>حفظ صورة</button>
+        </div>
+      </div>
+
+      <div class="atelier-card rounded-[24px] p-3 flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-1 bg-[#F2EBE0] dark:bg-[#24211D] p-1 rounded-full">
+          <button data-tool="pen" class="wb-tool active p-2 rounded-full" title="قلم"><i data-lucide="pen" class="w-4 h-4"></i></button>
+          <button data-tool="highlighter" class="wb-tool p-2 rounded-full" title="تظليل"><i data-lucide="highlighter" class="w-4 h-4"></i></button>
+          <button data-tool="line" class="wb-tool p-2 rounded-full" title="خط"><i data-lucide="minus" class="w-4 h-4"></i></button>
+          <button data-tool="rect" class="wb-tool p-2 rounded-full" title="مستطيل"><i data-lucide="square" class="w-4 h-4"></i></button>
+          <button data-tool="circle" class="wb-tool p-2 rounded-full" title="دائرة"><i data-lucide="circle" class="w-4 h-4"></i></button>
+          <button data-tool="eraser" class="wb-tool p-2 rounded-full" title="ممحاة"><i data-lucide="eraser" class="w-4 h-4"></i></button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button data-color="#1D3D35" class="wb-color w-6 h-6 rounded-full bg-[#1D3D35] ring-2 ring-offset-2 ring-terra"></button>
+          <button data-color="#D85E3A" class="wb-color w-6 h-6 rounded-full bg-[#D85E3A]"></button>
+          <button data-color="#D99B1E" class="wb-color w-6 h-6 rounded-full bg-[#D99B1E]"></button>
+          <button data-color="#24211D" class="wb-color w-6 h-6 rounded-full bg-[#24211D]"></button>
+          <button data-color="#6B5B95" class="wb-color w-6 h-6 rounded-full bg-[#6B5B95]"></button>
+          <input type="color" id="wb-color-picker" value="#1D3D35" class="w-6 h-6 rounded-full cursor-pointer border-0 bg-transparent" />
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-[#7A7165]">
+          <span>السُمك</span>
+          <input type="range" id="wb-size" min="2" max="26" value="4" class="w-24 accent-[#1D3D35]" />
+          <span id="wb-size-val" class="w-5 text-center font-mono">4</span>
+        </div>
+        <div class="flex items-center gap-1.5 mr-auto text-xs">
+          <select id="wb-bg-select" class="px-3 py-1.5 rounded-full bg-[#F2EBE0] dark:bg-[#24211D] text-xs font-semibold border border-[#E5DCCD] dark:border-[#342F28]">
+            <option value="plain">ورق سادة</option>
+            <option value="grid" selected>مربعات</option>
+            <option value="dots">نقاط</option>
+            <option value="lines">مسطر</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="wb-container" class="bg-[#FFFDF9] rounded-[28px] border border-[#E5DCCD] dark:border-[#3B362F] shadow-sm overflow-hidden relative wb-bg-grid h-[470px] sm:h-[530px]">
+        <canvas id="wb-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: STICKY NOTES ==================== -->
+    <section id="tab-notes" class="tab-panel fade-panel hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-forest dark:text-[#F4EFE6]">لوحة الستيكي نوتس</h2>
+          <p class="text-xs sm:text-sm text-[#7A7165] dark:text-[#9D9385]">دوّني القوانين السريعة أو الأفكار واسحبيها بحرية على اللوحة.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="notes-search" placeholder="بحث في الملاحظات..." class="px-3.5 py-2 rounded-full text-xs bg-[#FFFDF9] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] focus:outline-none" />
+          <div class="flex gap-1.5 bg-[#FFFDF9] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] px-2 py-1.5 rounded-full">
+            <button data-color="yellow" class="new-note-color w-4 h-4 rounded-full bg-[#F7E3A8] ring-2 ring-forest"></button>
+            <button data-color="pink" class="new-note-color w-4 h-4 rounded-full bg-[#F4CBC0]"></button>
+            <button data-color="green" class="new-note-color w-4 h-4 rounded-full bg-[#C9DFD6]"></button>
+            <button data-color="blue" class="new-note-color w-4 h-4 rounded-full bg-[#D3E1EB]"></button>
+            <button data-color="purple" class="new-note-color w-4 h-4 rounded-full bg-[#DDD5EC]"></button>
+          </div>
+          <button id="add-sticky-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold"><i data-lucide="plus" class="w-4 h-4"></i>ملاحظة جديدة</button>
+          <button id="toggle-notes-layout-btn" class="px-3.5 py-2 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] text-xs font-semibold">عرض شبكي</button>
+        </div>
+      </div>
+
+      <div id="sticky-board" class="relative min-h-[540px] rounded-[28px] bg-[#EDE5D7]/65 dark:bg-[#1A1815] border border-[#DFD4C2] dark:border-[#2E2A25] board-dots p-4 overflow-hidden"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Pill Dock -->
+  <nav class="lg:hidden fixed bottom-3 inset-x-3 z-30 bg-[#FFFDF9]/95 dark:bg-[#1C1A17]/95 backdrop-blur-md border border-[#E5DCCD] dark:border-[#2E2A25] shadow-xl rounded-full px-2 py-1.5 flex items-center justify-around" id="mobile-nav">
+    <button data-tab="dashboard" class="nav-item active flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-[10px] font-semibold text-[#5C5347] dark:text-[#C8BFAF]"><i data-lucide="sun" class="w-4 h-4"></i><span>الرئيسية</span></button>
+    <button data-tab="notebook" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-[10px] font-semibold text-[#5C5347] dark:text-[#C8BFAF]"><i data-lucide="book-open-text" class="w-4 h-4"></i><span>الدفتر</span></button>
+    <button data-tab="focus" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-[10px] font-semibold text-[#5C5347] dark:text-[#C8BFAF]"><i data-lucide="timer" class="w-4 h-4"></i><span>تركيز</span></button>
+    <button data-tab="plan" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-[10px] font-semibold text-[#5C5347] dark:text-[#C8BFAF]"><i data-lucide="calendar-heart" class="w-4 h-4"></i><span>جدول</span></button>
+    <button data-tab="whiteboard" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-[10px] font-semibold text-[#5C5347] dark:text-[#C8BFAF]"><i data-lucide="pen-tool" class="w-4 h-4"></i><span>سبورة</span></button>
+    <button data-tab="notes" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-[10px] font-semibold text-[#5C5347] dark:text-[#C8BFAF]"><i data-lucide="sticky-note" class="w-4 h-4"></i><span>نوتس</span></button>
+  </nav>
+
+  <!-- Modal: WhatsApp Invite Preview & Sender -->
+  <div id="modal-whatsapp" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="atelier-card rounded-[28px] w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+          <div>
+            <h3 class="text-base font-bold text-forest dark:text-[#F4EFE6]">دعوة واتساب جاهزة</h3>
+            <p class="text-[11px] text-[#7A7165]" id="wa-modal-recipient" dir="ltr"></p>
+          </div>
+        </div>
+        <button data-close-modal="modal-whatsapp" class="p-1.5 rounded-full hover:bg-[#EDE5D7] dark:hover:bg-[#2A2621]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div>
+        <label class="text-[11px] font-bold text-[#7A7165] block mb-1.5">نص الرسالة (يمكنك التعديل عليه قبل الإرسال):</label>
+        <textarea id="wa-message-textarea" rows="6" class="w-full p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-[#128C7E]"></textarea>
+      </div>
+      <div class="grid grid-cols-1 gap-2">
+        <a id="wa-open-link" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-full bg-[#128C7E] hover:bg-[#0F766A] text-white text-xs sm:text-sm font-bold text-center inline-flex items-center justify-center gap-2 transition shadow-sm">
+          <i data-lucide="external-link" class="w-4 h-4"></i>فتح المحادثة في واتساب
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="wa-copy-msg-btn" class="py-2.5 rounded-full bg-forest-soft dark:bg-[#243631] text-forest dark:text-[#A4D8C6] text-xs font-bold hover:opacity-90 transition">نسخ الرسالة</button>
+          <button type="button" id="wa-copy-link-btn" class="py-2.5 rounded-full bg-marigold text-[#1D1B17] text-xs font-bold hover:opacity-90 transition">نسخ رابط الدخول</button>
+        </div>
+      </div>
+      <p class="text-[10px] text-center text-[#7A7165] leading-relaxed">إذا لم يفتح واتساب تلقائياً داخل المعاينة، انسخي الرسالة أو الرابط والصقيه مباشرة في واتساب.</p>
+    </div>
+  </div>
+
+  <!-- Modal: Add Source -->
+  <div id="modal-source" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="atelier-card rounded-[28px] w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-forest dark:text-[#F4EFE6]">إضافة مصدر جديد لدفتر الذكاء</h3>
+        <button data-close-modal="modal-source" class="p-1.5 rounded-full hover:bg-[#EDE5D7] dark:hover:bg-[#2A2621]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="add-source-form" class="space-y-3">
+        <input type="text" id="source-title-input" required placeholder="عنوان المصدر (مثال: ملخص الفصل الثاني)" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+        <select id="source-type-input" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]">
+          <option value="ملاحظة دراسية">ملاحظة دراسية</option>
+          <option value="ملخص كتاب">ملخص كتاب</option>
+          <option value="محاضرة">محاضرة</option>
+          <option value="مقال ويب">مقال ويب</option>
+        </select>
+        <textarea id="source-content-input" required rows="6" placeholder="الصقي النص هنا..." class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-source" class="px-4 py-2 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold">حفظ المصدر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Flashcard -->
+  <div id="modal-flashcard" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="atelier-card rounded-[28px] w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-forest dark:text-[#F4EFE6]">بطاقة مراجعة جديدة</h3>
+        <button data-close-modal="modal-flashcard" class="p-1.5 rounded-full hover:bg-[#EDE5D7] dark:hover:bg-[#2A2621]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="add-flashcard-form" class="space-y-3">
+        <input type="text" id="fc-front-input" required placeholder="السؤال أو المصطلح" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+        <textarea id="fc-back-input" required rows="3" placeholder="الإجابة" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]"></textarea>
+        <input type="text" id="fc-tag-input" placeholder="وسم المادة (مثال: أحياء)" class="w-full px-4 py-2.5 rounded-2xl text-sm bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-flashcard" class="px-4 py-2 rounded-full bg-[#EDE5D7] dark:bg-[#2A2621] text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold">إضافة البطاقة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Gemini AI & Firebase Sync Settings -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="atelier-card rounded-[28px] w-full max-w-xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-forest text-white flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+          <div>
+            <h3 class="text-base font-bold text-forest dark:text-[#F4EFE6]">إعدادات Google Gemini والمزامنة الحية</h3>
+            <p class="text-[11px] text-[#7A7165]">اربطي مفتاح Gemini للذكاء الحقيقي وFirebase للغرف المتزامنة وصوت المطر المشترك</p>
+          </div>
+        </div>
+        <button data-close-modal="modal-settings" class="p-1.5 rounded-full hover:bg-[#EDE5D7] dark:hover:bg-[#2A2621]"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="flex gap-1 bg-[#F2EBE0] dark:bg-[#24211D] p-1 rounded-full">
+        <button type="button" data-settings-tab="config" class="settings-subtab subtab-btn active flex-1 py-2 rounded-full text-xs font-bold transition">الربط والإعدادات</button>
+        <button type="button" data-settings-tab="guide" class="settings-subtab subtab-btn flex-1 py-2 rounded-full text-xs font-bold text-[#5C5347] dark:text-[#C8BFAF] transition">خطوات التفعيل (دقيقتين)</button>
+      </div>
+
+      <form id="settings-form" class="settings-view space-y-4">
+        <div class="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-forest dark:text-[#F4EFE6] flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-terra"></i>Google Gemini API Key</label>
+            <span id="gemini-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EDE5D7] dark:bg-[#2E2A25] text-[#7A7165]">وضع محلي</span>
+          </div>
+          <input type="password" id="setting-gemini-key" placeholder="AIzaSy..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-forest" />
+          <div class="flex items-center justify-between gap-2">
+            <select id="setting-gemini-model" dir="ltr" class="px-3 py-1.5 rounded-xl text-[11px] bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28]">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (سريع وموصى به)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+            </select>
+            <button type="button" id="test-gemini-btn" class="px-3 py-1.5 rounded-full bg-forest-soft dark:bg-[#243631] text-forest dark:text-[#A4D8C6] text-[11px] font-bold hover:opacity-85 transition">اختبار Gemini</button>
+          </div>
+          <p class="text-[10px] text-[#7A7165]">المفتاح يُحفظ محلياً في متصفحك فقط ولا يُرسل لأي جهة غير Google Gemini API. لا تشاركي لقطة شاشة للمفتاح.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-forest dark:text-[#F4EFE6] flex items-center gap-1.5"><i data-lucide="radio" class="w-3.5 h-3.5 text-[#128C7E]"></i>رابط Firebase Realtime Database</label>
+            <span id="firebase-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EDE5D7] dark:bg-[#2E2A25] text-[#7A7165]">غير مربوط</span>
+          </div>
+          <input type="url" id="setting-firebase-url" placeholder="https://mozakrty-...firebaseio.com أو .firebasedatabase.app" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-[#128C7E]" />
+          <div class="pt-1">
+            <label class="text-[10px] font-bold text-[#7A7165] block mb-1">رابط التطبيق المنشور (لإنشاء روابط دخول شريكتك مباشرة):</label>
+            <input type="url" id="setting-app-url" placeholder="مثال: https://my-mozakerty.netlify.app" dir="ltr" class="w-full px-3.5 py-2 rounded-xl text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28] focus:outline-none focus:ring-2 focus:ring-[#128C7E]" />
+            <p class="text-[10px] text-[#7A7165] mt-1">عند رفع ملف التطبيق على Netlify Drop أو GitHub Pages مجاناً، الصقي رابطه هنا لتعمل روابط الدعوة مباشرة.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="setting-user-name" placeholder="اسمك داخل الغرفة (مثال: ندى)" class="px-3.5 py-2 rounded-xl text-xs bg-[#FFFDF9] dark:bg-[#1C1A17] border border-[#DFD4C2] dark:border-[#342F28]" />
+            <button type="button" id="test-firebase-btn" class="px-3 py-2 rounded-full bg-[#128C7E]/15 text-[#128C7E] dark:text-[#4DE082] text-[11px] font-bold hover:opacity-85 transition">اختبار Firebase</button>
+          </div>
+          <p class="text-[10px] text-[#7A7165]">عند الربط، سيتزامن التايمر و<strong>صوت المطر</strong> والرسائل لحظياً بينك وبين صديقتك داخل نفس كود الغرفة.</p>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button type="button" id="clear-settings-btn" class="px-4 py-2 rounded-full bg-terra-soft text-terra text-xs font-bold">مسح المفاتيح</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold">حفظ وتفعيل</button>
+        </div>
+      </form>
+
+      <div id="settings-guide-view" class="settings-view hidden space-y-3 text-xs leading-relaxed">
+        <div class="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] space-y-1.5">
+          <h4 class="font-bold text-forest dark:text-marigold">1. تفعيل Google Gemini API مجاناً</h4>
+          <ol class="list-decimal pr-4 space-y-1 text-[#5C5347] dark:text-[#C8BFAF]">
+            <li>افتحي <strong>Google AI Studio</strong> (<span dir="ltr">aistudio.google.com/apikey</span>) وسجّلي بحساب جوجل.</li>
+            <li>اضغطي <strong>Create API Key</strong> وانسخي المفتاح الذي يبدأ بـ <code dir="ltr">AIza...</code>.</li>
+            <li>الصقيه في خانة <strong>Google Gemini API Key</strong> واضغطي «اختبار Gemini» ثم «حفظ وتفعيل».</li>
+          </ol>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] space-y-1.5">
+          <h4 class="font-bold text-forest dark:text-marigold">2. تفعيل المزامنة الحية عبر Firebase (صوت المطر والتايمر)</h4>
+          <ol class="list-decimal pr-4 space-y-1 text-[#5C5347] dark:text-[#C8BFAF]">
+            <li>افتحي <strong>Firebase Console</strong> (<span dir="ltr">console.firebase.google.com</span>) وأنشئي مشروعاً جديداً مجانياً.</li>
+            <li>من القائمة الجانبية اختاري <strong>Build → Realtime Database → Create Database</strong>.</li>
+            <li>للتجربة السريعة اختاري <strong>Start in test mode</strong> (ثم فعّلي قواعد الأمان لاحقاً لحماية بياناتك).</li>
+            <li>انسخي رابط قاعدة البيانات الذي ينتهي بـ <code dir="ltr">firebaseio.com</code> والصقيه هنا.</li>
+            <li>بعدها أي غرفة تركيز تفتحينها برقم مثل <code dir="ltr">#MOZ-482</code> ستشارك التايمر وحالة صوت المطر والدردشة مع صديقتك بمجرد فتحها نفس كود الغرفة.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-6 left-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // ==================== STATE ====================
+    const STORAGE_KEY = 'mozakerty_atelier_v2';
+    const OLD_KEY = 'mozakerty_app_state_v1';
+
+    function getDefaultDateOffset(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().split('T')[0];
+    }
+
+    const DEFAULT_STATE = {
+      theme: 'light',
+      dailyGoalMins: 120,
+      todayFocusMins: 45,
+      weeklyFocus: [60, 90, 45, 110, 75, 45, 0],
+      tasks: [
+        { id: 't1', text: 'مراجعة ملخص الخلية والانقسام الميتوزي', done: true },
+        { id: 't2', text: 'حل 15 سؤال على قوانين نيوتن', done: false },
+        { id: 't3', text: 'جلسة تركيز مشتركة الساعة 8:30 مساءً', done: false },
+      ],
+      sources: [
+        {
+          id: 'src1',
+          title: 'ملخص الأحياء — الخلية والانقسام',
+          type: 'ملاحظة دراسية',
+          active: true,
+          content: 'الخلية هي الوحدة الأساسية للتركيب والوظيفة في الكائنات الحية. تتكون الخلية حقيقية النواة من غشاء بلازمي وسيتوبلازم ونواة تحوي المادة الوراثية DNA. الميتوكوندريا هي مصنع الطاقة في الخلية حيث تُنتج جزيئات ATP من خلال التنفس الخلوي. الانقسام الميتوزي ينتج خليتين متطابقتين وراثياً للنمو وتعويض الأنسجة. أما الانقسام الميوزي فينتج أربع خلايا أحادية المجموعة الكروموسومية لتكوين الأمشاج.'
+        },
+        {
+          id: 'src2',
+          title: 'الفيزياء — قوانين نيوتن للحركة',
+          type: 'محاضرة',
+          active: true,
+          content: 'قانون نيوتن الأول (القصور الذاتي): يبقى الجسم الساكن ساكناً والمتحرك بسرعة منتظمة في خط مستقيم ما لم تؤثر عليه قوة خارجية محصلة. قانون نيوتن الثاني: تتناسب عجلة الجسم طردياً مع القوة المحصلة وعكسياً مع كتلته (F = m × a). قانون نيوتن الثالث: لكل فعل رد فعل مساوٍ له في المقدار ومضاد له في الاتجاه. وحدة قياس القوة هي النيوتن (N).'
+        },
+        {
+          id: 'src3',
+          title: 'أسرار المذاكرة العميقة',
+          type: 'مقال ويب',
+          active: false,
+          content: 'أفضل طريقتين لتثبيت المعلومات هما الاسترجاع النشط (Active Recall) والتكرار المتباعد (Spaced Repetition). تساعد تقنية بومودورو (25 دقيقة تركيز تليها 5 دقائق راحة) على تقليل التشتت ومنع الإرهاق الذهني.'
+        }
+      ],
+      chatMessages: [
+        {
+          id: 'm1',
+          role: 'assistant',
+          text: 'أهلاً بك في دفتر الذكاء! أنا مرتبط بمصادرك المفعّلة على اليمين. اسأليني أي سؤال أو استخدمي أزرار التلخيص السريع فوق.',
+          citations: []
+        }
+      ],
+      flashcards: [
+        { id: 'fc1', front: 'ما هو مصنع الطاقة في الخلية؟', back: 'الميتوكوندريا، حيث تُنتج جزيئات الطاقة ATP عبر التنفس الخلوي.', tag: 'أحياء', status: 'pending' },
+        { id: 'fc2', front: 'ما صيغة قانون نيوتن الثاني؟', back: 'F = m × a (القوة = الكتلة × العجلة)، وتُقاس بالنيوتن.', tag: 'فيزياء', status: 'mastered' },
+        { id: 'fc3', front: 'الفرق بين الميتوزي والميوزي؟', back: 'الميتوزي يعطي خليتين متطابقتين للنمو، والميوزي يعطي 4 أمشاج بنصف عدد الكروموسومات.', tag: 'أحياء', status: 'pending' },
+      ],
+      contacts: [
+        { id: 'c1', name: 'سارة أحمد', phone: '201001112233' },
+        { id: 'c2', name: 'منة محمد', phone: '201112223344' },
+        { id: 'c3', name: 'عمر خالد', phone: '201223334455' },
+      ],
+      selectedContactId: 'c1',
+      cofocusSessions: [
+        {
+          id: 'cf1',
+          roomCode: 'MOZ-482',
+          contactName: 'سارة أحمد',
+          contactPhone: '201001112233',
+          topic: 'مراجعة فصل الخلية وحل أسئلة',
+          date: getDefaultDateOffset(0),
+          time: '20:30',
+          duration: 50
+        }
+      ],
+      subjects: [
+        {
+          id: 'sub1',
+          name: 'الأحياء',
+          color: '#1D3D35',
+          lessons: [
+            { id: 'l1', title: 'تركيب الخلية والعضيات', done: true },
+            { id: 'l2', title: 'الانقسام الميتوزي والميوزي', done: true },
+            { id: 'l3', title: 'الأحماض النووية DNA و RNA', done: false },
+          ]
+        },
+        {
+          id: 'sub2',
+          name: 'الفيزياء',
+          color: '#D85E3A',
+          lessons: [
+            { id: 'l4', title: 'قوانين نيوتن للحركة', done: true },
+            { id: 'l5', title: 'الشغل والطاقة والقدرة', done: false },
+            { id: 'l6', title: 'الجاذبية والحركة الدائرية', done: false },
+          ]
+        }
+      ],
+      schedule: [
+        { id: 'sc1', day: 'السبت', time: '16:00', title: 'أحياء', duration: '1.5 ساعة' },
+        { id: 'sc2', day: 'الأحد', time: '17:00', title: 'فيزياء', duration: '1 ساعة' },
+        { id: 'sc3', day: 'الثلاثاء', time: '18:00', title: 'مراجعة بطاقات', duration: '45 د' },
+        { id: 'sc4', day: 'الخميس', time: '20:00', title: 'تركيز مشترك', duration: '1.5 ساعة' },
+      ],
+      exams: [
+        { id: 'ex1', title: 'امتحان الأحياء النصفي', date: getDefaultDateOffset(9) },
+        { id: 'ex2', title: 'كويز الفيزياء - نيوتن', date: getDefaultDateOffset(3) },
+      ],
+      stickyNotes: [
+        { id: 'sn1', text: 'F = m × a\nوحدة القوة: نيوتن (kg·m/s²)', color: 'yellow', x: 24, y: 24, pinned: true },
+        { id: 'sn2', text: 'الميتوزي ← خليتان متطابقتان\nالميوزي ← 4 أمشاج', color: 'green', x: 270, y: 36, pinned: false },
+        { id: 'sn3', text: 'هدف الأسبوع:\nإنهاء فصل الطاقة + 3 جلسات تركيز مع سارة', color: 'pink', x: 120, y: 230, pinned: false },
+      ],
+      notesLayout: 'board',
+      userName: 'أنا',
+      geminiKey: '',
+      geminiModel: 'gemini-2.5-flash',
+      firebaseUrl: '',
+      appBaseUrl: ''
+    };
+
+    const STUDY_TIPS = [
+      'طريقة الاسترجاع النشط (Active Recall): بعد قراءة كل صفحة، أغلقي الكتاب واسألي نفسك 3 أسئلة من ذاكرتك ثم راجعي البطاقات.',
+      'تقنية فاينمان: افتحي السبورة واشرحي الدرس كأنك بتدرّسيه لشخص أصغر؛ المكان اللي تتوقفي فيه هو اللي محتاج مراجعة.',
+      'قاعدة الـ 5 دقائق: لو مش قادرة تبدئي، افتحي الكتاب 5 دقائق فقط. غالباً بعد ما تبدئي هتكمّلي الجلسة كلها.',
+      'المذاكرة مع شريكة تركيز بتضاعف الالتزام وتمنع التسويف؛ ابعتي دعوة واتساب سريعة وابدأوا سوا.',
+      'النوم بعد المذاكرة بيثبت المعلومات في الذاكرة طويلة المدى. راجعي البطاقات السريعة قبل النوم بـ 10 دقائق.'
+    ];
+    let currentTipIdx = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(OLD_KEY);
+        if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function uid(p = 'id') { return p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ==================== SMART WHATSAPP HELPERS ====================
+    function normalizeWhatsAppPhone(raw, countryCode = '20') {
+      let digits = String(raw || '').replace(/[^\d]/g, '');
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (countryCode && digits.startsWith('0')) {
+        digits = countryCode + digits.slice(1);
+      } else if (countryCode === '20' && digits.length === 10 && digits.startsWith('1')) {
+        digits = '20' + digits;
+      }
+      return digits;
+    }
+
+    function getEffectiveAppBaseUrl() {
+      const custom = (state.appBaseUrl || '').trim().replace(/\/+$/, '');
+      if (custom && /^https?:\/\//i.test(custom)) return custom;
+      try {
+        if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+          return window.location.origin + window.location.pathname;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function buildRoomJoinUrl(session) {
+      const code = (session.roomCode || 'MOZ-100').toUpperCase();
+      const base = getEffectiveAppBaseUrl();
+      const params = new URLSearchParams({
+        room: code,
+        dur: String(session.duration || 50)
+      });
+      if (!base) {
+        return { url: '', isPreview: true, code };
+      }
+      return { url: `${base}?${params.toString()}`, isPreview: false, code };
+    }
+
+    function buildInviteText(session) {
+      const info = buildRoomJoinUrl(session);
+      const linkLine = info.url ? `\nرابط الدخول المباشر:\n${info.url}` : '\n(افتحي التطبيق وادخلي بكود الغرفة)';
+      return `أهلاً ${session.contactName}! يلا نذاكر سوا في جلسة تركيز مشتركة عبر «مذاكرتي»\n\nالموضوع: ${session.topic}\nالتاريخ: ${session.date}\nالساعة: ${session.time}\nالمدة: ${session.duration} دقيقة\nكود الغرفة: #${info.code}${linkLine}\n\nجاهزة نبدأ؟`;
+    }
+
+    function buildWhatsAppApiUrl(phoneDigits, messageText) {
+      const clean = normalizeWhatsAppPhone(phoneDigits, '');
+      return `https://api.whatsapp.com/send?phone=${clean}&text=${encodeURIComponent(messageText)}`;
+    }
+
+    let currentWaSession = null;
+    function openWhatsAppModal(session) {
+      currentWaSession = session;
+      const cleanPhone = normalizeWhatsAppPhone(session.contactPhone, '');
+      document.getElementById('wa-modal-recipient').textContent = `${session.contactName} • +${cleanPhone}`;
+      const ta = document.getElementById('wa-message-textarea');
+      ta.value = buildInviteText(session);
+      document.getElementById('wa-open-link').href = buildWhatsAppApiUrl(cleanPhone, ta.value);
+      document.getElementById('modal-whatsapp').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function copyTextSafe(text, successMsg = 'تم النسخ') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else fallbackCopy(text, successMsg);
+    }
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg, 'success'); } catch (e) { showToast('تعذر النسخ التلقائي', 'warning'); }
+      ta.remove();
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const cls = {
+        info: 'bg-forest text-white dark:bg-[#F4EFE6] dark:text-[#1D1B17]',
+        success: 'bg-[#128C7E] text-white',
+        warning: 'bg-marigold text-[#1D1B17]',
+        error: 'bg-terra text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-full shadow-lg text-xs font-semibold ${cls[type] || cls.info}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    // ==================== THEME & NAV ====================
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      updateWeeklyChart();
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState(); applyTheme();
+      showToast(state.theme === 'dark' ? 'المظهر الليلي الدافئ' : 'المظهر النهاري الورقي');
+    }
+
+    let activeTab = 'dashboard';
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const t = document.getElementById('tab-' + tab);
+      if (t) t.classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'whiteboard') setTimeout(resizeWhiteboard, 60);
+      if (tab === 'notes') renderStickyNotes();
+      if (tab === 'focus') renderTimerSubjects();
+      lucide.createIcons();
+    }
+
+    // ==================== DASHBOARD ====================
+    let weeklyChart = null;
+    function updateWeeklyChart() {
+      const ctx = document.getElementById('weekly-chart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const isDark = state.theme === 'dark';
+      const labels = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+      if (weeklyChart) weeklyChart.destroy();
+      weeklyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'دقائق التركيز',
+            data: state.weeklyFocus,
+            backgroundColor: labels.map((_, i) => i === 5 ? '#D85E3A' : (isDark ? '#4F8C7A' : '#1D3D35')),
+            borderRadius: 12,
+            maxBarThickness: 36
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.parsed.y} دقيقة` } } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: isDark ? 'rgba(237,229,215,0.08)' : 'rgba(29,61,53,0.08)' },
+              ticks: { color: isDark ? '#9D9385' : '#7A7165', font: { family: 'Readex Pro', size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: isDark ? '#DFD6C7' : '#3C352E', font: { family: 'Readex Pro', size: 11, weight: '500' } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDashboard() {
+      document.getElementById('hero-focus-mins').textContent = state.todayFocusMins;
+      document.getElementById('kpi-focus-mins').textContent = state.todayFocusMins;
+      document.getElementById('kpi-goal-mins').textContent = state.dailyGoalMins;
+      const focusPct = Math.min(100, Math.round((state.todayFocusMins / Math.max(1, state.dailyGoalMins)) * 100));
+      document.getElementById('kpi-focus-bar').style.width = focusPct + '%';
+
+      let totalL = 0, doneL = 0;
+      state.subjects.forEach(s => { totalL += s.lessons.length; doneL += s.lessons.filter(l => l.done).length; });
+      const progPct = totalL ? Math.round((doneL / totalL) * 100) : 0;
+      document.getElementById('kpi-progress-pct').textContent = progPct;
+      document.getElementById('kpi-progress-bar').style.width = progPct + '%';
+      document.getElementById('kpi-lessons-text').textContent = `${doneL} من ${totalL} درس`;
+
+      const upcoming = state.exams
+        .map(ex => ({ ...ex, days: Math.ceil((new Date(ex.date + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 86400000) }))
+        .filter(ex => ex.days >= 0).sort((a, b) => a.days - b.days);
+      if (upcoming.length) {
+        document.getElementById('kpi-exam-days').textContent = upcoming[0].days === 0 ? 'اليوم!' : `${upcoming[0].days} يوم`;
+        document.getElementById('kpi-exam-name').textContent = upcoming[0].title;
+      } else {
+        document.getElementById('kpi-exam-days').textContent = '—';
+        document.getElementById('kpi-exam-name').textContent = 'لا توجد امتحانات';
+      }
+
+      document.getElementById('kpi-sources-count').textContent = state.sources.length;
+      document.getElementById('kpi-notes-count').textContent = state.stickyNotes.length;
+      document.getElementById('kpi-cards-count').textContent = state.flashcards.length;
+
+      const tList = document.getElementById('quick-tasks-list');
+      document.getElementById('tasks-counter').textContent = `${state.tasks.filter(t => t.done).length}/${state.tasks.length}`;
+      tList.innerHTML = state.tasks.length ? state.tasks.map(t => `
+        <li class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D]">
+          <input type="checkbox" ${t.done ? 'checked' : ''} data-toggle-task="${t.id}" class="w-4 h-4 rounded accent-[#1D3D35] dark:accent-[#D85E3A] cursor-pointer shrink-0" />
+          <span class="flex-1 text-xs font-medium ${t.done ? 'line-through text-[#9A9082]' : ''}">${escapeHtml(t.text)}</span>
+          <button data-del-task="${t.id}" class="text-[#9A9082] hover:text-terra p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+        </li>
+      `).join('') : `<p class="text-xs text-[#7A7165] text-center py-6">لا توجد مهام بعد.</p>`;
+
+      const dsList = document.getElementById('dashboard-sessions-list');
+      dsList.innerHTML = state.cofocusSessions.length ? state.cofocusSessions.slice(0, 3).map(cf => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD]/70 dark:border-[#342F28]">
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${escapeHtml(cf.topic)}</div>
+            <div class="text-[11px] text-[#7A7165] mt-0.5">مع ${escapeHtml(cf.contactName)} • ${cf.date} الساعة ${cf.time}</div>
+          </div>
+          <button data-open-wa="${cf.id}" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#128C7E] hover:bg-[#0F766A] text-white text-[11px] font-bold transition">دعوة واتساب</button>
+        </div>
+      `).join('') : `<p class="text-xs text-[#7A7165] text-center py-4">لم تجدولي جلسات بعد.</p>`;
+
+      updateWeeklyChart();
+      lucide.createIcons();
+    }
+
+    // ==================== NOTEBOOK LM ====================
+    function getActiveSources() { return state.sources.filter(s => s.active); }
+    function splitSentences(text) { return text.split(/[.!؟\n]+/).map(s => s.trim()).filter(s => s.length > 10); }
+
+    function renderSources() {
+      const list = document.getElementById('sources-list');
+      document.getElementById('sources-active-count').textContent = getActiveSources().length;
+      list.innerHTML = state.sources.length ? state.sources.map((s, i) => `
+        <div class="p-3.5 rounded-2xl border transition ${s.active ? 'border-forest/40 dark:border-terra/50 bg-forest-soft/50 dark:bg-[#27201C]' : 'border-[#E5DCCD] dark:border-[#2E2A25] bg-[#F6F1E8]/60 dark:bg-[#201E1A]'}">
+          <div class="flex items-start gap-2.5">
+            <input type="checkbox" ${s.active ? 'checked' : ''} data-toggle-source="${s.id}" class="mt-1 w-4 h-4 accent-[#1D3D35] dark:accent-[#D85E3A] cursor-pointer shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold truncate">[${i + 1}] ${escapeHtml(s.title)}</span>
+                <button data-del-source="${s.id}" class="text-[#9A9082] hover:text-terra"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+              <span class="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 dark:bg-[#1C1A17] text-[#7A7165]">${escapeHtml(s.type)}</span>
+              <p class="text-[11px] text-[#5C5347] dark:text-[#AFA697] mt-1.5 line-clamp-2">${escapeHtml(s.content)}</p>
+            </div>
+          </div>
+        </div>
+      `).join('') : `<p class="text-xs text-[#7A7165] text-center py-8">أضيفي مصادرك للبدء.</p>`;
+      renderAudioScript(); renderStudyGuide(); lucide.createIcons();
+    }
+
+    function answerFromSources(query) {
+      const actives = getActiveSources();
+      if (!actives.length) return { text: 'فعّلي مصدراً واحداً على الأقل لأتمكن من الإجابة بناءً على دروسك.', citations: [] };
+      const q = query.trim().toLowerCase();
+      if (q.includes('لخّص') || q.includes('تلخيص') || q.includes('ملخص')) {
+        return {
+          text: 'ملخص سريع من مصادرك:\n' + actives.map((s, i) => `• **${s.title}**: ${splitSentences(s.content).slice(0, 2).join('. ')}. [${i + 1}]`).join('\n'),
+          citations: actives.map((s, i) => `[${i + 1}] ${s.title}`)
+        };
+      }
+      if (q.includes('مصطلح') || q.includes('تعريف')) {
+        const terms = [];
+        actives.forEach((s, i) => splitSentences(s.content).forEach(st => { if (st.includes(':') || st.includes('هي ') || st.includes('هو ')) terms.push(`• ${st}. [${i + 1}]`); }));
+        return { text: terms.length ? 'أهم المصطلحات والتعريفات:\n' + terms.slice(0, 6).join('\n') : 'لم أجد تعريفات صريحة، جرّبي طلب "تلخيص شامل".', citations: actives.map((s, i) => `[${i + 1}] ${s.title}`) };
+      }
+      if (q.includes('سؤال') || q.includes('أسئلة') || q.includes('امتحان')) {
+        const qs = actives.map((s, i) => {
+          const first = splitSentences(s.content)[0] || '';
+          return `س${i + 1}: اشرحي باختصار: «${first.slice(0, 65)}...»؟ [${i + 1}]`;
+        });
+        return { text: 'أسئلة متوقعة للمراجعة:\n' + qs.join('\n'), citations: actives.map((s, i) => `[${i + 1}] ${s.title}`) };
+      }
+      const words = q.replace(/[؟.,!]/g, '').split(/\s+/).filter(w => w.length > 2);
+      const matches = [];
+      actives.forEach((s, i) => splitSentences(s.content).forEach(sent => {
+        const score = words.reduce((acc, w) => acc + (sent.toLowerCase().includes(w) ? 1 : 0), 0);
+        if (score > 0) matches.push({ score, sent, idx: i + 1, title: s.title });
+      }));
+      matches.sort((a, b) => b.score - a.score);
+      if (matches.length) {
+        const top = matches.slice(0, 3);
+        return { text: top.map(m => `• ${m.sent}. [${m.idx}]`).join('\n'), citations: [...new Set(top.map(m => `[${m.idx}] ${m.title}`))] };
+      }
+      return { text: `لم أجد تطابقاً مباشراً مع «${query}» في المصادر المفعّلة حالياً.`, citations: [] };
+    }
+
+    function renderChat() {
+      const box = document.getElementById('nb-chat-messages');
+      box.innerHTML = state.chatMessages.map(m => {
+        const isUser = m.role === 'user';
+        const formatted = escapeHtml(m.text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+        return `
+          <div class="flex ${isUser ? 'justify-start' : 'justify-end'}">
+            <div class="max-w-[88%] rounded-[20px] px-4 py-3 text-xs sm:text-sm leading-relaxed ${isUser ? 'bg-forest dark:bg-terra text-white rounded-br-sm' : 'bg-[#F2EBE0] dark:bg-[#24211D] rounded-bl-sm'}">
+              <div>${formatted}</div>
+              ${!isUser && m.citations?.length ? `<div class="mt-2 pt-2 border-t border-black/10 dark:border-white/10 flex flex-wrap gap-1">${m.citations.map(c => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/80 dark:bg-[#1C1A17] text-forest dark:text-marigold font-bold">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
+              ${!isUser ? `<div class="mt-2 pt-1.5 flex items-center justify-end"><button type="button" data-save-msg-note="${m.id}" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#1C1A17] text-forest dark:text-marigold hover:bg-marigold hover:text-[#1D1B17] transition inline-flex items-center gap-1 border border-[#DFD4C2] dark:border-[#342F28]">📌 حفظ في ستيكي نوت</button></div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderStudyGuide() {
+      const actives = getActiveSources();
+      const box = document.getElementById('nb-guide-content');
+      box.innerHTML = actives.length ? actives.map((s, i) => `
+        <div class="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] space-y-2">
+          <h5 class="font-bold text-forest dark:text-marigold text-sm">[${i + 1}] ${escapeHtml(s.title)}</h5>
+          <ul class="list-disc pr-5 space-y-1 text-xs sm:text-sm">${splitSentences(s.content).map(st => `<li>${escapeHtml(st)}.</li>`).join('')}</ul>
+        </div>
+      `).join('') : `<p class="text-[#7A7165] text-center py-6">فعّلي مصدراً أولاً.</p>`;
+    }
+
+    function getAudioScriptText() {
+      const actives = getActiveSources();
+      if (!actives.length) return [];
+      const lines = [{ speaker: 'المذيع 1', text: `أهلاً بك في مراجعة سريعة من مذاكرتي. لدينا اليوم ${actives.length} مصادر مفعّلة.` }];
+      actives.forEach((s, i) => lines.push({ speaker: i % 2 === 0 ? 'المذيع 2' : 'المذيع 1', text: `في ${s.title}: ${splitSentences(s.content).slice(0, 2).join('. ')}.` }));
+      return lines;
+    }
+    function renderAudioScript() {
+      const lines = getAudioScriptText();
+      document.getElementById('audio-script-box').innerHTML = lines.length
+        ? lines.map(l => `<p><strong class="text-terra">${l.speaker}:</strong> ${escapeHtml(l.text)}</p>`).join('')
+        : `<p class="text-[#7A7165] text-xs">فعّلي مصدراً لعرض النص الصوتي.</p>`;
+    }
+    function playAudioOverview() {
+      if (!('speechSynthesis' in window)) { showToast('المتصفح لا يدعم القراءة الصوتية — اقرئي النص بالأسفل', 'warning'); return; }
+      const lines = getAudioScriptText();
+      if (!lines.length) { showToast('فعّلي مصدراً أولاً', 'warning'); return; }
+      if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); document.getElementById('audio-status').textContent = 'يعمل...'; return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lines.map(l => l.text).join(' '));
+      u.lang = 'ar-EG';
+      u.rate = parseFloat(document.getElementById('audio-rate').value) || 1;
+      u.onstart = () => document.getElementById('audio-status').textContent = 'يعمل...';
+      u.onend = () => document.getElementById('audio-status').textContent = 'انتهى';
+      u.onerror = () => document.getElementById('audio-status').textContent = 'اقرئي النص بالأسفل';
+      window.speechSynthesis.speak(u);
+    }
+
+    let fcIndex = 0, fcFlipped = false;
+    function renderFlashcards() {
+      const cards = state.flashcards;
+      const mastered = cards.filter(c => c.status === 'mastered').length;
+      document.getElementById('fc-mastered-count').textContent = mastered;
+      document.getElementById('fc-pending-count').textContent = cards.length - mastered;
+      if (!cards.length) {
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        document.getElementById('fc-front-text').textContent = 'لا توجد بطاقات بعد.';
+        document.getElementById('fc-back-text').textContent = '';
+        document.getElementById('fc-tag-badge').textContent = '';
+        return;
+      }
+      fcIndex = ((fcIndex % cards.length) + cards.length) % cards.length;
+      const c = cards[fcIndex];
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${cards.length}`;
+      document.getElementById('fc-front-text').textContent = c.front;
+      document.getElementById('fc-back-text').textContent = c.back;
+      document.getElementById('fc-tag-badge').textContent = `${c.tag || 'عام'} • ${c.status === 'mastered' ? 'محفوظة' : 'للمراجعة'}`;
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', fcFlipped);
+    }
+
+    let currentQuiz = [];
+    function generateQuiz() {
+      const actives = getActiveSources();
+      document.getElementById('quiz-score-banner').classList.add('hidden');
+      if (!actives.length) { document.getElementById('quiz-container').innerHTML = `<p class="text-xs text-[#7A7165] text-center py-6">فعّلي مصدراً أولاً.</p>`; return; }
+      const allSents = [];
+      actives.forEach(s => splitSentences(s.content).forEach(sent => allSents.push({ sent, sourceTitle: s.title })));
+      currentQuiz = allSents.slice(0, 4).map(item => {
+        const correctText = item.sent.slice(0, 75) + (item.sent.length > 75 ? '...' : '');
+        const distractors = allSents.filter(x => x.sent !== item.sent).sort(() => Math.random() - 0.5).slice(0, 2).map(x => x.sent.slice(0, 75) + (x.sent.length > 75 ? '...' : ''));
+        return { q: `أي عبارة صحيحة من «${item.sourceTitle}»؟`, options: [correctText, ...distractors].sort(() => Math.random() - 0.5), correct: correctText, answered: null };
+      });
+      renderQuiz();
+    }
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      if (!currentQuiz.length) { box.innerHTML = `<p class="text-xs text-[#7A7165] text-center py-6">اضغطي «توليد اختبار جديد» للبدء.</p>`; return; }
+      box.innerHTML = currentQuiz.map((item, qi) => `
+        <div class="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] space-y-2">
+          <div class="text-xs sm:text-sm font-bold">${qi + 1}. ${escapeHtml(item.q)}</div>
+          ${item.options.map((opt, oi) => {
+            let cls = 'bg-[#FFFDF9] dark:bg-[#1C1A17] border-[#DFD4C2] dark:border-[#342F28]';
+            if (item.answered !== null) {
+              if (opt === item.correct) cls = 'bg-forest-soft border-forest text-forest dark:bg-[#1E352E] dark:text-[#A4D8C6]';
+              else if (opt === item.answered) cls = 'bg-terra-soft border-terra text-terra';
+            }
+            return `<button data-quiz-q="${qi}" data-quiz-opt="${oi}" class="w-full text-right px-3.5 py-2.5 rounded-xl border text-xs font-medium transition ${cls}">${escapeHtml(opt)}</button>`;
+          }).join('')}
+        </div>
+      `).join('');
+      if (currentQuiz.every(q => q.answered !== null)) {
+        const sc = currentQuiz.filter(q => q.answered === q.correct).length;
+        const b = document.getElementById('quiz-score-banner');
+        b.textContent = `نتيجتك: ${sc} من ${currentQuiz.length} — ${sc === currentQuiz.length ? 'ممتازة!' : 'أحسنتِ!'}`;
+        b.classList.remove('hidden');
+      }
+    }
+
+    // ==================== TIMER & AMBIENT ====================
+    const TIMER_MODES = {
+      pomodoro: { mins: 25, label: 'وقت التركيز', color: '#1D3D35' },
+      deep: { mins: 50, label: 'تركيز عميق', color: '#295449' },
+      break: { mins: 5, label: 'راحة قصيرة', color: '#D99B1E' },
+      longbreak: { mins: 15, label: 'استراحة طويلة', color: '#D85E3A' }
+    };
+    let timerMode = 'pomodoro', timerTotalSec = 1500, timerRemainingSec = 1500, timerInterval = null, timerRunning = false, timerSessionsCount = 1;
+    const RING_CIRC = 2 * Math.PI * 96;
+
+    function formatTime(sec) { return `${Math.floor(sec / 60).toString().padStart(2, '0')}:${(sec % 60).toString().padStart(2, '0')}`; }
+    function updateTimerUI() {
+      const str = formatTime(timerRemainingSec);
+      document.getElementById('timer-display').textContent = str;
+      document.getElementById('header-timer-display').textContent = str;
+      document.getElementById('timer-label').textContent = TIMER_MODES[timerMode].label;
+      document.getElementById('timer-session-tag').textContent = `الجلسة #${timerSessionsCount}`;
+      const progress = 1 - timerRemainingSec / Math.max(1, timerTotalSec);
+      const ring = document.getElementById('timer-ring');
+      ring.style.strokeDashoffset = (RING_CIRC * (1 - progress)).toFixed(2);
+      ring.setAttribute('stroke', state.theme === 'dark' && timerMode === 'pomodoro' ? '#D85E3A' : TIMER_MODES[timerMode].color);
+      document.getElementById('timer-start-btn').innerHTML = timerRunning ? `<i data-lucide="pause" class="w-4 h-4"></i><span>إيقاف</span>` : `<i data-lucide="play" class="w-4 h-4"></i><span>ابدأ</span>`;
+      const pill = document.getElementById('header-timer-pill');
+      pill.classList.toggle('hidden', !timerRunning);
+      pill.classList.toggle('inline-flex', timerRunning);
+      lucide.createIcons();
+    }
+    function setTimerMode(mode) {
+      clearInterval(timerInterval); timerRunning = false; timerMode = mode;
+      timerTotalSec = TIMER_MODES[mode].mins * 60; timerRemainingSec = timerTotalSec;
+      document.querySelectorAll('.timer-mode-btn').forEach(b => {
+        const a = b.dataset.mode === mode;
+        b.classList.toggle('bg-[#FFFDF9]', a); b.classList.toggle('dark:bg-terra', a);
+        b.classList.toggle('text-forest', a); b.classList.toggle('dark:text-white', a);
+        b.classList.toggle('shadow-sm', a);
+      });
+      updateTimerUI();
+    }
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(523, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(784, ctx.currentTime + 0.25);
+        g.gain.setValueAtTime(0.16, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.95);
+      } catch (e) {}
+    }
+    function completeFocusSession() {
+      clearInterval(timerInterval); timerRunning = false;
+      if (timerMode === 'pomodoro' || timerMode === 'deep') {
+        const m = TIMER_MODES[timerMode].mins;
+        state.todayFocusMins += m; state.weeklyFocus[5] = (state.weeklyFocus[5] || 0) + m;
+        timerSessionsCount++; saveState();
+        showToast(`عاش! سجلنا لك ${m} دقيقة تركيز`, 'success');
+      } else showToast('انتهت الاستراحة!');
+      playChime(); timerRemainingSec = timerTotalSec; updateTimerUI();
+      if (activeTab === 'dashboard') renderDashboard();
+    }
+    function toggleTimer() {
+      if (timerRunning) { clearInterval(timerInterval); timerRunning = false; }
+      else {
+        timerRunning = true;
+        timerInterval = setInterval(() => { timerRemainingSec--; if (timerRemainingSec <= 0) { completeFocusSession(); return; } updateTimerUI(); }, 1000);
+      }
+      updateTimerUI();
+    }
+    function renderTimerSubjects() {
+      document.getElementById('timer-subject-select').innerHTML =
+        state.subjects.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join('') + `<option value="مراجعة عامة">مراجعة عامة</option>`;
+    }
+
+    let ambCtx = null, ambGain = null, ambSource = null;
+    function setAmbientSound(type, fromSync = false) {
+      try { if (ambSource) { ambSource.stop(); ambSource = null; } } catch (e) {}
+      document.querySelectorAll('.ambient-btn').forEach(b => {
+        const a = b.dataset.sound === type;
+        b.classList.toggle('bg-forest', a); b.classList.toggle('dark:bg-terra', a); b.classList.toggle('text-white', a);
+        b.classList.toggle('bg-[#F2EBE0]', !a); b.classList.toggle('dark:bg-[#2A2621]', !a);
+      });
+      if (type === 'none') { if (!fromSync) syncAmbientToRoom('none'); return; }
+      try {
+        if (!ambCtx) ambCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ambCtx.state === 'suspended') ambCtx.resume();
+        const buf = ambCtx.createBuffer(1, 2 * ambCtx.sampleRate, ambCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < d.length; i++) {
+          const w = Math.random() * 2 - 1;
+          d[i] = type === 'brown' ? ((last = (last + 0.02 * w) / 1.02) * 3.5) : w * 0.35;
+        }
+        const n = ambCtx.createBufferSource(); n.buffer = buf; n.loop = true;
+        const f = ambCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = type === 'rain' ? 1100 : 320;
+        ambGain = ambCtx.createGain(); ambGain.gain.value = parseFloat(document.getElementById('ambient-volume').value) || 0.3;
+        n.connect(f); f.connect(ambGain); ambGain.connect(ambCtx.destination); n.start(); ambSource = n;
+      } catch (e) {}
+      if (!fromSync) syncAmbientToRoom(type);
+    }
+
+    // ==================== WHATSAPP CONTACTS & SESSIONS ====================
+    function renderContacts() {
+      const grid = document.getElementById('contacts-grid');
+      grid.innerHTML = state.contacts.map(c => {
+        const sel = state.selectedContactId === c.id;
+        return `
+          <div data-select-contact="${c.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border cursor-pointer text-xs font-semibold transition ${sel ? 'bg-[#128C7E] text-white border-[#128C7E] shadow-sm' : 'bg-[#F6F1E8] dark:bg-[#24211D] border-[#DFD4C2] dark:border-[#342F28] hover:border-[#128C7E]'}">
+            <span class="w-2 h-2 rounded-full ${sel ? 'bg-white' : 'bg-[#25D366]'}"></span>
+            <span>${escapeHtml(c.name)}</span>
+            <button type="button" data-edit-contact="${c.id}" class="opacity-70 hover:opacity-100 mr-1" title="تعديل"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+            <button type="button" data-del-contact="${c.id}" class="opacity-70 hover:opacity-100" title="حذف">×</button>
+          </div>`;
+      }).join('') || `<span class="text-xs text-[#7A7165]">أضيفي جهة اتصال للبدء.</span>`;
+      lucide.createIcons();
+    }
+
+    function renderCofocusSessions() {
+      const list = document.getElementById('cofocus-sessions-list');
+      list.innerHTML = state.cofocusSessions.length ? state.cofocusSessions.map(cf => `
+        <div class="p-3.5 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm">${escapeHtml(cf.topic)}</div>
+            <div class="text-xs text-[#7A7165] mt-0.5">مع <strong>${escapeHtml(cf.contactName)}</strong> <span dir="ltr" class="font-mono">(+${escapeHtml(normalizeWhatsAppPhone(cf.contactPhone, ''))})</span></div>
+            <div class="text-[11px] text-forest dark:text-marigold font-semibold mt-0.5">${cf.date} • الساعة ${cf.time} • ${cf.duration} دقيقة</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-copy-room-link="${cf.id}" class="px-3.5 py-1.5 rounded-full bg-marigold text-[#1D1B17] text-xs font-bold inline-flex items-center gap-1 transition hover:opacity-90"><i data-lucide="link" class="w-3 h-3"></i>نسخ الرابط</button>
+            <button data-open-wa="${cf.id}" class="px-3.5 py-1.5 rounded-full bg-[#128C7E] hover:bg-[#0F766A] text-white text-xs font-bold inline-flex items-center gap-1 transition"><i data-lucide="send" class="w-3 h-3"></i>واتساب</button>
+            <button data-join-room="${cf.id}" class="px-3.5 py-1.5 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold">دخول</button>
+            <button data-del-session="${cf.id}" class="px-2.5 py-1.5 rounded-full bg-terra-soft dark:bg-[#36201B] text-terra text-xs font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('') : `<p class="text-xs text-[#7A7165] text-center py-4">لا توجد جلسات مجدولة حالياً.</p>`;
+      lucide.createIcons();
+    }
+
+    function enterCofocusRoom(id, customCode = null) {
+      const cf = state.cofocusSessions.find(s => s.id === id) || { topic: 'غرفة مشتركة ' + (customCode || ''), contactName: 'صديقتك', duration: 50, roomCode: customCode || 'MOZ-100' };
+      stopRoomPolling();
+      activeRoomCode = (cf.roomCode || 'MOZ-100').toUpperCase();
+      document.getElementById('active-cofocus-room').classList.remove('hidden');
+      document.getElementById('room-title-text').textContent = `${cf.topic} (#${activeRoomCode})`;
+      document.getElementById('room-participants').innerHTML = `
+        <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">${escapeHtml(state.userName || 'أنتِ')} (متصلة)</span>
+        <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">${escapeHtml(cf.contactName)} (كود #${activeRoomCode})</span>`;
+      document.getElementById('room-feed').innerHTML = `<div>تم فتح الغرفة #${activeRoomCode} لمدة ${cf.duration} دقيقة.</div>`;
+      const syncStatus = document.getElementById('room-sync-status');
+      if (isFirebaseConnected()) {
+        syncStatus.textContent = `جاري المزامنة الحية مع غرفة #${activeRoomCode}...`;
+        pushRoomPatch({ topic: cf.topic, duration: cf.duration, ambient: currentAmbientName, updatedAt: Date.now() });
+        pollRoom();
+        roomPollTimer = setInterval(pollRoom, 2500);
+      } else {
+        syncStatus.textContent = 'وضع محلي — افتحي إعدادات Gemini والمزامنة لربط Firebase';
+      }
+      setTimerMode(cf.duration >= 50 ? 'deep' : 'pomodoro');
+      if (!timerRunning) toggleTimer();
+      showToast('بدأت جلسة التركيز المشترك!', 'success');
+    }
+
+    // ==================== CURRICULUM, SCHEDULE & EXAMS ====================
+    function renderCurriculum() {
+      document.getElementById('curriculum-list').innerHTML = state.subjects.map(sub => {
+        const done = sub.lessons.filter(l => l.done).length, pct = sub.lessons.length ? Math.round((done / sub.lessons.length) * 100) : 0;
+        return `
+          <div class="atelier-card rounded-[24px] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full" style="background:${sub.color}"></span><h4 class="font-bold text-sm">${escapeHtml(sub.name)}</h4><span class="text-xs text-[#7A7165]">${pct}%</span></div>
+              <button data-del-subject="${sub.id}" class="text-[#9A9082] hover:text-terra"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <div class="h-2 bg-[#EDE5D7] dark:bg-[#2A2621] rounded-full overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%; background:${sub.color}"></div></div>
+            <ul class="space-y-2">${sub.lessons.map(l => `
+              <li class="flex items-center gap-2 text-xs">
+                <input type="checkbox" ${l.done ? 'checked' : ''} data-toggle-lesson="${sub.id}|${l.id}" class="w-4 h-4 accent-[#1D3D35] dark:accent-[#D85E3A] cursor-pointer" />
+                <span class="flex-1 ${l.done ? 'line-through text-[#9A9082]' : 'font-medium'}">${escapeHtml(l.title)}</span>
+                <button data-del-lesson="${sub.id}|${l.id}" class="text-[#9A9082] hover:text-terra">×</button>
+              </li>`).join('')}
+            </ul>
+            <form data-add-lesson-form="${sub.id}" class="flex gap-2">
+              <input type="text" placeholder="إضافة درس..." required class="flex-1 px-3 py-1.5 rounded-full text-xs bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28]" />
+              <button type="submit" class="px-3.5 py-1.5 rounded-full bg-forest dark:bg-terra text-white text-xs font-bold">+</button>
+            </form>
+          </div>`;
+      }).join('');
+      renderTimerSubjects(); lucide.createIcons();
+    }
+
+    function renderSchedule() {
+      const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+      document.getElementById('weekly-schedule-grid').innerHTML = days.map(day => {
+        const items = state.schedule.filter(x => x.day === day).sort((a, b) => a.time.localeCompare(b.time));
+        return `
+          <div class="atelier-card rounded-[22px] p-3 flex flex-col gap-2 min-h-[170px]">
+            <h4 class="font-bold text-xs text-center py-1.5 rounded-full bg-forest-soft dark:bg-[#243631] text-forest dark:text-[#A4D8C6]">${day}</h4>
+            <div class="space-y-2 flex-1">${items.length ? items.map(it => `
+              <div class="p-2.5 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] relative">
+                <button data-del-sched="${it.id}" class="absolute left-2 top-1 text-[#9A9082] hover:text-terra text-xs">×</button>
+                <div class="text-xs font-bold">${escapeHtml(it.title)}</div>
+                <div class="text-[10px] text-[#7A7165]">${it.time} • ${escapeHtml(it.duration)}</div>
+              </div>`).join('') : `<p class="text-[10px] text-[#9A9082] text-center pt-6">يوم مفتوح</p>`}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderExams() {
+      document.getElementById('daily-goal-input').value = state.dailyGoalMins;
+      const sorted = [...state.exams].sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('exams-list').innerHTML = sorted.map(ex => {
+        const days = Math.ceil((new Date(ex.date + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 86400000);
+        const cls = days < 0 ? 'bg-[#EDE5D7] text-[#7A7165]' : days <= 3 ? 'bg-terra text-white' : days <= 7 ? 'bg-marigold text-[#1D1B17]' : 'bg-forest-soft text-forest';
+        return `
+          <div class="atelier-card rounded-[24px] p-4 flex items-center justify-between gap-3">
+            <div><h4 class="font-bold text-sm">${escapeHtml(ex.title)}</h4><p class="text-xs text-[#7A7165]">${ex.date}</p></div>
+            <div class="flex flex-col items-end gap-1.5">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold ${cls}">${days < 0 ? 'انتهى' : days === 0 ? 'اليوم!' : `باقي ${days} يوم`}</span>
+              <button data-del-exam="${ex.id}" class="text-[11px] text-terra hover:underline">حذف</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== WHITEBOARD ====================
+    const wbCanvas = document.getElementById('wb-canvas'), wbCtx = wbCanvas.getContext('2d');
+    let wbTool = 'pen', wbColor = '#1D3D35', wbSize = 4, wbDrawing = false, wbStartX = 0, wbStartY = 0, wbHistory = [], wbSnapshot = null;
+    function resizeWhiteboard() {
+      const r = document.getElementById('wb-container').getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const prev = wbCanvas.width > 0 ? wbCanvas.toDataURL() : null;
+      wbCanvas.width = r.width; wbCanvas.height = r.height;
+      if (prev) { const img = new Image(); img.onload = () => wbCtx.drawImage(img, 0, 0, wbCanvas.width, wbCanvas.height); img.src = prev; }
+    }
+    function getWbPos(e) {
+      const r = wbCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    }
+    wbCanvas.addEventListener('mousedown', startWb); wbCanvas.addEventListener('touchstart', startWb, { passive: false });
+    function startWb(e) {
+      e.preventDefault(); if (wbHistory.length > 20) wbHistory.shift(); wbHistory.push(wbCanvas.toDataURL());
+      wbDrawing = true; const p = getWbPos(e); wbStartX = p.x; wbStartY = p.y;
+      wbSnapshot = wbCtx.getImageData(0, 0, wbCanvas.width, wbCanvas.height);
+      if (['pen', 'highlighter', 'eraser'].includes(wbTool)) { wbCtx.beginPath(); wbCtx.moveTo(p.x, p.y); }
+    }
+    wbCanvas.addEventListener('mousemove', moveWb); wbCanvas.addEventListener('touchmove', moveWb, { passive: false });
+    function moveWb(e) {
+      if (!wbDrawing) return; e.preventDefault(); const p = getWbPos(e);
+      wbCtx.lineCap = 'round'; wbCtx.lineJoin = 'round';
+      if (wbTool === 'eraser') { wbCtx.globalCompositeOperation = 'destination-out'; wbCtx.lineWidth = wbSize * 4; wbCtx.globalAlpha = 1; wbCtx.lineTo(p.x, p.y); wbCtx.stroke(); }
+      else if (wbTool === 'pen' || wbTool === 'highlighter') {
+        wbCtx.globalCompositeOperation = 'source-over'; wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = wbTool === 'highlighter' ? wbSize * 3.5 : wbSize;
+        wbCtx.globalAlpha = wbTool === 'highlighter' ? 0.3 : 1; wbCtx.lineTo(p.x, p.y); wbCtx.stroke();
+      } else {
+        wbCtx.putImageData(wbSnapshot, 0, 0); wbCtx.globalCompositeOperation = 'source-over'; wbCtx.strokeStyle = wbColor; wbCtx.lineWidth = wbSize; wbCtx.globalAlpha = 1;
+        wbCtx.beginPath();
+        if (wbTool === 'line') { wbCtx.moveTo(wbStartX, wbStartY); wbCtx.lineTo(p.x, p.y); }
+        else if (wbTool === 'rect') wbCtx.strokeRect(wbStartX, wbStartY, p.x - wbStartX, p.y - wbStartY);
+        else if (wbTool === 'circle') wbCtx.arc(wbStartX, wbStartY, Math.hypot(p.x - wbStartX, p.y - wbStartY), 0, Math.PI * 2);
+        wbCtx.stroke();
+      }
+    }
+    const endWb = () => { wbDrawing = false; wbCtx.globalAlpha = 1; wbCtx.globalCompositeOperation = 'source-over'; };
+    window.addEventListener('mouseup', endWb); window.addEventListener('touchend', endWb);
+    window.addEventListener('resize', () => { if (activeTab === 'whiteboard') resizeWhiteboard(); });
+
+    // ==================== STICKY NOTES ====================
+    const NOTE_COLORS = {
+      yellow: 'bg-[#F8E7B2] border-[#E4C977] text-[#3F320D]',
+      pink: 'bg-[#F6D3C9] border-[#E2A99A] text-[#4C2217]',
+      green: 'bg-[#CEE3DA] border-[#A3C5B6] text-[#17362C]',
+      blue: 'bg-[#D5E3EE] border-[#ADC4D6] text-[#183145]',
+      purple: 'bg-[#E1D9EE] border-[#C1B3D8] text-[#2F214A]'
+    };
+    let selectedNoteColor = 'yellow';
+    function renderStickyNotes() {
+      const board = document.getElementById('sticky-board');
+      const q = (document.getElementById('notes-search').value || '').trim().toLowerCase();
+      const filtered = state.stickyNotes.filter(n => !q || n.text.toLowerCase().includes(q)).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      const isGrid = state.notesLayout === 'grid';
+      document.getElementById('toggle-notes-layout-btn').textContent = isGrid ? 'لوحة حرة' : 'عرض شبكي';
+      board.className = isGrid
+        ? 'relative min-h-[540px] rounded-[28px] bg-[#EDE5D7]/65 dark:bg-[#1A1815] border border-[#DFD4C2] dark:border-[#2E2A25] board-dots p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 content-start'
+        : 'relative min-h-[540px] rounded-[28px] bg-[#EDE5D7]/65 dark:bg-[#1A1815] border border-[#DFD4C2] dark:border-[#2E2A25] board-dots p-4 overflow-auto';
+      board.innerHTML = filtered.map(n => `
+        <div class="sticky-note ${isGrid ? 'relative w-full' : 'absolute w-56 sm:w-60'} rounded-[22px] border shadow-md p-3.5 flex flex-col gap-2 ${NOTE_COLORS[n.color] || NOTE_COLORS.yellow}" style="${isGrid ? '' : `left:${n.x}px; top:${n.y}px;`}" data-note-id="${n.id}">
+          <div class="note-drag-handle flex items-center justify-between cursor-move select-none pb-1 border-b border-black/10">
+            <button data-pin-note="${n.id}" class="text-xs ${n.pinned ? 'opacity-100' : 'opacity-40'}">📌</button>
+            <span class="text-[10px] opacity-55">اسحبي</span>
+            <button data-del-note="${n.id}" class="text-sm font-bold opacity-50 hover:opacity-100">×</button>
+          </div>
+          <textarea data-edit-note="${n.id}" rows="4" class="w-full bg-transparent resize-none text-xs sm:text-sm font-medium leading-relaxed focus:outline-none">${escapeHtml(n.text)}</textarea>
+        </div>`).join('');
+
+      if (!isGrid) {
+        board.querySelectorAll('.sticky-note').forEach(el => {
+          const handle = el.querySelector('.note-drag-handle'), id = el.dataset.noteId;
+          const start = e => {
+            if (e.target.closest('button')) return;
+            el.classList.add('dragging');
+            const r = el.getBoundingClientRect(), br = board.getBoundingClientRect();
+            const ox = (e.touches ? e.touches[0].clientX : e.clientX) - r.left, oy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+            const move = ev => {
+              const nx = Math.max(8, Math.min(br.width - el.offsetWidth - 8, (ev.touches ? ev.touches[0].clientX : ev.clientX) - br.left - ox));
+              const ny = Math.max(8, Math.min(Math.max(500, br.height) - el.offsetHeight - 8, (ev.touches ? ev.touches[0].clientY : ev.clientY) - br.top - oy));
+              el.style.left = nx + 'px'; el.style.top = ny + 'px';
+              const o = state.stickyNotes.find(x => x.id === id); if (o) { o.x = Math.round(nx); o.y = Math.round(ny); }
+            };
+            const end = () => { el.classList.remove('dragging'); saveState(); window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', end); window.removeEventListener('touchmove', move); window.removeEventListener('touchend', end); };
+            window.addEventListener('mousemove', move); window.addEventListener('mouseup', end); window.addEventListener('touchmove', move, { passive: true }); window.addEventListener('touchend', end);
+          };
+          handle.addEventListener('mousedown', start); handle.addEventListener('touchstart', start, { passive: true });
+        });
+      }
+    }
+
+    // ==================== GOOGLE GEMINI AI ENGINE ====================
+    function isGeminiConnected() {
+      return Boolean(state.geminiKey && state.geminiKey.trim().length > 10);
+    }
+    function isFirebaseConnected() {
+      return Boolean(state.firebaseUrl && /^https:\/\/.+(firebaseio\.com|firebasedatabase\.app)/i.test(state.firebaseUrl.trim()));
+    }
+    function updateCloudIndicators() {
+      const gOk = isGeminiConnected();
+      const fOk = isFirebaseConnected();
+      const dot = document.getElementById('cloud-dot');
+      if (dot) {
+        dot.className = 'w-2 h-2 rounded-full ' + (gOk || fOk ? 'bg-[#25D366]' : 'bg-[#9A9082]');
+      }
+      const gBadge = document.getElementById('gemini-status-badge');
+      if (gBadge) {
+        gBadge.textContent = gOk ? 'متصل بـ Gemini' : 'وضع محلي';
+        gBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + (gOk ? 'bg-[#25D366]/20 text-[#128C7E] dark:text-[#4DE082]' : 'bg-[#EDE5D7] dark:bg-[#2E2A25] text-[#7A7165]');
+      }
+      const fBadge = document.getElementById('firebase-status-badge');
+      const nbBtn = document.getElementById('nb-gemini-status-btn'); if (nbBtn) { nbBtn.textContent = gOk ? '✨ Gemini مفعّل' : '⚙ تفعيل Gemini'; }
+      if (fBadge) {
+        fBadge.textContent = fOk ? 'متزامن لحظياً' : 'غير مربوط';
+        fBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + (fOk ? 'bg-[#25D366]/20 text-[#128C7E] dark:text-[#4DE082]' : 'bg-[#EDE5D7] dark:bg-[#2E2A25] text-[#7A7165]');
+      }
+    }
+
+    async function callGemini(promptText, systemInstruction = '') {
+      if (!isGeminiConnected()) throw new Error('مفتاح Gemini غير مضاف');
+      const preferred = state.geminiModel || 'gemini-2.5-flash';
+      const modelsToTry = [preferred, 'gemini-2.0-flash', 'gemini-1.5-flash'].filter((v, i, a) => a.indexOf(v) === i);
+      let lastErr = null;
+      for (const model of modelsToTry) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.geminiKey.trim())}`;
+          const body = {
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: { temperature: 0.4, maxOutputTokens: 1500 }
+          };
+          if (systemInstruction) {
+            body.systemInstruction = { parts: [{ text: systemInstruction }] };
+          }
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => null);
+            const msg = errJson?.error?.message || `HTTP ${res.status}`;
+            lastErr = new Error(msg);
+            if (res.status === 404 || msg.toLowerCase().includes('not found')) continue;
+            throw lastErr;
+          }
+          const data = await res.json();
+          const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!out) throw new Error('لم يرجع Gemini نصاً — جربي صياغة سؤال آخر');
+          if (model !== preferred) {
+            state.geminiModel = model;
+            saveState();
+          }
+          return out.trim();
+        } catch (e) {
+          lastErr = e;
+          if (!String(e.message || '').toLowerCase().includes('not found')) break;
+        }
+      }
+      throw lastErr || new Error('فشل الاتصال بـ Gemini');
+    }
+
+    function buildSourcesContext() {
+      return getActiveSources().map((src, i) => `[${i + 1}] العنوان: ${src.title}\nالنوع: ${src.type}\nالمحتوى:\n${src.content}`).join('\n\n---\n\n');
+    }
+
+    async function askNotebookWithGemini(query) {
+      const actives = getActiveSources();
+      if (!actives.length) {
+        return { text: 'فعّلي مصدراً واحداً على الأقل لأتمكن من الإجابة بناءً على دروسك.', citations: [] };
+      }
+      if (!isGeminiConnected()) {
+        return answerFromSources(query);
+      }
+      const sys = 'أنت مساعد مذاكرة ذكي مثل NotebookLM باللغة العربية المصرية الواضحة. أجب فقط من المصادر المرفقة واستشهد برقم المصدر مثل [1] أو [2]. إذا لم توجد المعلومة في المصادر فاذكر ذلك بوضوح.';
+      const prompt = `المصادر المفعّلة:\n${buildSourcesContext()}\n\nسؤال الطالبة: ${query}`;
+      try {
+        const text = await callGemini(prompt, sys);
+        return { text, citations: actives.map((s, i) => `[${i + 1}] ${s.title}`) };
+      } catch (err) {
+        const reason = String(err?.message || 'تحققي من المفتاح والإنترنت').slice(0, 90);
+        showToast('خطأ Gemini: ' + reason, 'warning');
+        const fallback = answerFromSources(query);
+        return { text: `⚠️ (${reason})\n\n${fallback.text}`, citations: fallback.citations };
+      }
+    }
+
+    async function generateStudyGuideWithGemini() {
+      const actives = getActiveSources();
+      if (!actives.length) return renderStudyGuide();
+      if (!isGeminiConnected()) return renderStudyGuide();
+      const box = document.getElementById('nb-guide-content');
+      box.innerHTML = `<div class="p-6 text-center text-xs font-semibold text-forest dark:text-marigold">جاري توليد دليل المذاكرة عبر Google Gemini...</div>`;
+      try {
+        const txt = await callGemini(
+          `اعمل دليل مذاكرة عربي منظم جداً يشمل: (1) ملخص تنفيذي، (2) أهم المصطلحات، (3) نقاط الحفظ، (4) 3 أسئلة مراجعة مع إجابات مختصرة من المصادر التالية:\n\n${buildSourcesContext()}`
+        );
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#24211D] border border-[#E5DCCD] dark:border-[#342F28] whitespace-pre-line text-xs sm:text-sm leading-relaxed">${escapeHtml(txt).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>`;
+        showToast('تم توليد الدليل بواسطة Gemini', 'success');
+      } catch {
+        showToast('تعذر الاتصال بـ Gemini — عرض الدليل المحلي', 'warning');
+        renderStudyGuide();
+      }
+    }
+
+    async function generateAudioScriptWithGemini() {
+      const actives = getActiveSources();
+      if (!actives.length || !isGeminiConnected()) return renderAudioScript();
+      const box = document.getElementById('audio-script-box');
+      box.innerHTML = `<p class="text-xs text-forest dark:text-marigold font-semibold">جاري كتابة حوار البودكاست بواسطة Gemini...</p>`;
+      try {
+        const txt = await callGemini(
+          `اكتب حواراً صوتياً قصيراً وممتعاً بالعامية المصرية المهذبة بين «المذيع 1» و«المذيع 2» لمراجعة هذه المصادر في 6 أسطر فقط:\n\n${buildSourcesContext()}`
+        );
+        box.innerHTML = `<div class="whitespace-pre-line text-xs sm:text-sm leading-relaxed">${escapeHtml(txt)}</div>`;
+        box.dataset.geminiScript = txt;
+        showToast('تم تجهيز نص البودكاست بواسطة Gemini', 'success');
+      } catch {
+        renderAudioScript();
+      }
+    }
+
+    async function generateFlashcardsWithGemini() {
+      const actives = getActiveSources();
+      if (!actives.length) return showToast('فعّلي مصدراً أولاً', 'warning');
+      if (!isGeminiConnected()) {
+        let n = 0;
+        actives.forEach(s => splitSentences(s.content).slice(0, 2).forEach(sent => {
+          if (!state.flashcards.some(c => c.back === sent)) {
+            state.flashcards.push({ id: uid('fc'), front: `اشرحي من «${s.title}»: ${sent.split(' ').slice(0, 4).join(' ')}...`, back: sent, tag: s.type, status: 'pending' });
+            n++;
+          }
+        }));
+        saveState(); renderFlashcards();
+        return showToast(`تم توليد ${n} بطاقة محلياً`, 'success');
+      }
+      showToast('جاري توليد بطاقات ذكية بـ Gemini...', 'info');
+      try {
+        const raw = await callGemini(
+          `استخرج 4 بطاقات مراجعة (سؤال وجواب) من المصادر التالية وأرجعها بصيغة JSON فقط بدون أي كلام إضافي:\n[{"front":"...","back":"...","tag":"..."}]\n\n${buildSourcesContext()}`
+        );
+        const match = raw.match(/\[[\s\S]*\]/);
+        const arr = JSON.parse(match ? match[0] : raw);
+        let added = 0;
+        arr.forEach(c => {
+          if (c.front && c.back) {
+            state.flashcards.push({ id: uid('fc'), front: c.front, back: c.back, tag: c.tag || 'Gemini', status: 'pending' });
+            added++;
+          }
+        });
+        saveState(); fcIndex = Math.max(0, state.flashcards.length - added); fcFlipped = false; renderFlashcards(); renderDashboard();
+        showToast(`Gemini ولّد ${added} بطاقة ذكية!`, 'success');
+      } catch {
+        showToast('تعذر تحليل رد Gemini — جرّبي مرة أخرى', 'warning');
+      }
+    }
+
+    async function generateQuizWithGemini() {
+      const actives = getActiveSources();
+      if (!actives.length) return generateQuiz();
+      if (!isGeminiConnected()) return generateQuiz();
+      const box = document.getElementById('quiz-container');
+      document.getElementById('quiz-score-banner').classList.add('hidden');
+      box.innerHTML = `<p class="text-xs text-forest dark:text-marigold text-center py-6 font-semibold">جاري إعداد اختبار ذكي بواسطة Gemini...</p>`;
+      try {
+        const raw = await callGemini(
+          `أنشئ 3 أسئلة اختيار من متعدد من المصادر التالية بصيغة JSON فقط بدون أي نص خارجي:\n[{"q":"...","options":["...","...","..."],"correct":"..."}]\n\n${buildSourcesContext()}`
+        );
+        const match = raw.match(/\[[\s\S]*\]/);
+        const arr = JSON.parse(match ? match[0] : raw);
+        currentQuiz = arr.filter(x => x.q && Array.isArray(x.options) && x.correct).map(x => ({ ...x, answered: null }));
+        renderQuiz();
+        showToast('تم توليد الاختبار بواسطة Gemini!', 'success');
+      } catch {
+        showToast('تعذر الاتصال بـ Gemini — تم توليد اختبار محلي', 'warning');
+        generateQuiz();
+      }
+    }
+
+    // ==================== FIREBASE REALTIME ROOM SYNC ====================
+    let activeRoomCode = null;
+    let roomPollTimer = null;
+    let currentAmbientName = 'none';
+    let lastSyncedAmbient = 'none';
+
+    function getFirebaseRoomUrl(code, sub = '') {
+      const base = (state.firebaseUrl || '').trim().replace(/\/+$/, '');
+      const cleanCode = String(code || '').replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
+      return `${base}/rooms/${cleanCode}${sub}.json`;
+    }
+
+    async function pushRoomPatch(patch) {
+      if (!isFirebaseConnected() || !activeRoomCode) return;
+      try {
+        await fetch(getFirebaseRoomUrl(activeRoomCode), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch)
+        });
+      } catch (e) {}
+    }
+
+    async function pushRoomMessage(text) {
+      if (!isFirebaseConnected() || !activeRoomCode) return;
+      try {
+        await fetch(getFirebaseRoomUrl(activeRoomCode, '/messages'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sender: state.userName || 'أنا', text, ts: Date.now() })
+        });
+      } catch (e) {}
+    }
+
+    async function syncAmbientToRoom(soundType) {
+      currentAmbientName = soundType;
+      const badge = document.getElementById('room-ambient-sync-badge');
+      const labels = { none: 'صامت', rain: 'مطر هادئ 🌧️', brown: 'ضوضاء بنية 🎧' };
+      if (badge) badge.textContent = 'الصوت: ' + (labels[soundType] || soundType);
+      if (isFirebaseConnected() && activeRoomCode) {
+        await pushRoomPatch({ ambient: soundType, ambientBy: state.userName || 'أنا', updatedAt: Date.now() });
+      }
+    }
+
+    async function pollRoom() {
+      if (!isFirebaseConnected() || !activeRoomCode) return;
+      try {
+        const res = await fetch(getFirebaseRoomUrl(activeRoomCode));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+
+        const syncStatus = document.getElementById('room-sync-status');
+        if (syncStatus) syncStatus.textContent = `متزامن لحظياً • غرفة #${activeRoomCode}`;
+
+        // Sync ambient sound (rain / brown / none)
+        if (data.ambient && data.ambient !== lastSyncedAmbient) {
+          lastSyncedAmbient = data.ambient;
+          if (data.ambient !== currentAmbientName) {
+            setAmbientSound(data.ambient, true);
+            const labels = { none: 'صامت', rain: 'مطر هادئ', brown: 'ضوضاء بنية' };
+            showToast(`تمت مزامنة الصوت مع الغرفة: ${labels[data.ambient] || data.ambient}`, 'info');
+          }
+        }
+
+        // Sync messages
+        if (data.messages) {
+          const feed = document.getElementById('room-feed');
+          const msgs = Object.values(data.messages).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-12);
+          feed.innerHTML = msgs.map(m => `<div><strong>${escapeHtml(m.sender)}:</strong> ${escapeHtml(m.text)}</div>`).join('');
+          feed.scrollTop = feed.scrollHeight;
+        }
+      } catch (e) {}
+    }
+
+    function stopRoomPolling() {
+      if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
+      activeRoomCode = null;
+    }
+
+    // ==================== INIT & EVENTS ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('cofocus-date').value = getDefaultDateOffset(0);
+      document.getElementById('cofocus-time').value = '20:30';
+      document.getElementById('exam-date-input').value = getDefaultDateOffset(7);
+
+      applyTheme(); renderDashboard(); renderSources(); renderChat(); renderFlashcards();
+      renderContacts(); renderCofocusSessions(); renderCurriculum(); renderSchedule(); renderExams();
+      renderStickyNotes(); updateTimerUI(); lucide.createIcons();
+
+      document.querySelectorAll('.nav-item, .tab-jump').forEach(b => b.addEventListener('click', () => b.dataset.tab && switchTab(b.dataset.tab)));
+      document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+      document.getElementById('backup-btn').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+        a.download = `mozakerty-${getDefaultDateOffset(0)}.json`; a.click();
+        showToast('تم تصدير النسخة الاحتياطية', 'success');
+      });
+      document.getElementById('import-btn').addEventListener('click', () => document.getElementById('import-file-input').click());
+      document.getElementById('import-file-input').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { try { state = Object.assign({}, DEFAULT_STATE, JSON.parse(r.result)); saveState(); location.reload(); } catch { showToast('ملف غير صالح', 'error'); } }; r.readAsText(f);
+      });
+
+      document.getElementById('add-source-modal-btn').addEventListener('click', () => document.getElementById('modal-source').classList.remove('hidden'));
+      document.getElementById('fc-add-btn').addEventListener('click', () => document.getElementById('modal-flashcard').classList.remove('hidden'));
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.closeModal).classList.add('hidden')));
+
+      // WhatsApp Modal Events
+      document.getElementById('wa-message-textarea').addEventListener('input', e => {
+        if (!currentWaSession) return;
+        document.getElementById('wa-open-link').href = buildWhatsAppApiUrl(currentWaSession.contactPhone, e.target.value);
+      });
+      document.getElementById('wa-copy-msg-btn').addEventListener('click', () => copyTextSafe(document.getElementById('wa-message-textarea').value, 'تم نسخ رسالة الدعوة'));
+      document.getElementById('wa-copy-link-btn').addEventListener('click', () => {
+        if (!currentWaSession) return;
+        const info = buildRoomJoinUrl(currentWaSession);
+        if (info.url) {
+          copyTextSafe(info.url, 'تم نسخ رابط دخول الغرفة المباشر!');
+        } else {
+          copyTextSafe(`كود غرفة التركيز المشترك في تطبيق مذاكرتي: #${info.code}`, 'تم نسخ كود الغرفة — ارفعي الملف أو أضيفي رابطه في الإعدادات ليعمل كرابط مباشر');
+        }
+      });
+
+      // Live phone normalization preview
+      const updatePhoneHint = () => {
+        const raw = document.getElementById('contact-phone-input').value;
+        const cc = document.getElementById('contact-country-input').value;
+        const norm = normalizeWhatsAppPhone(raw, cc);
+        document.getElementById('phone-preview-hint').textContent = norm.length >= 8 ? `سيُحفظ بصيغة واتساب: +${norm}` : '';
+      };
+      document.getElementById('contact-phone-input').addEventListener('input', updatePhoneHint);
+      document.getElementById('contact-country-input').addEventListener('change', updatePhoneHint);
+
+      // Device Contact Picker API with graceful fallback
+      document.getElementById('pick-device-contact-btn').addEventListener('click', async () => {
+        if ('contacts' in navigator && 'ContactsManager' in window) {
+          try {
+            const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+            if (picked && picked[0]) {
+              const name = (picked[0].name && picked[0].name[0]) || 'صديقة';
+              const tel = (picked[0].tel && picked[0].tel[0]) || '';
+              const norm = normalizeWhatsAppPhone(tel, '20');
+              if (norm) {
+                const c = { id: uid('c'), name, phone: norm };
+                state.contacts.push(c); state.selectedContactId = c.id; saveState(); renderContacts();
+                showToast(`تم استيراد ${name} بنجاح`, 'success');
+              }
+            }
+          } catch (err) {
+            showToast('تم إلغاء اختيار جهة الاتصال', 'info');
+          }
+        } else {
+          document.getElementById('contact-form').classList.remove('hidden');
+          showToast('الاستيراد المباشر من الهاتف مدعوم على أندرويد/كروم فقط — أضيفي الرقم يدوياً هنا.', 'warning');
+        }
+      });
+
+      // Add/Edit Contact Form
+      document.getElementById('add-contact-toggle-btn').addEventListener('click', () => {
+        document.getElementById('contact-edit-id').value = '';
+        document.getElementById('contact-form').reset();
+        document.getElementById('phone-preview-hint').textContent = '';
+        document.getElementById('contact-form').classList.toggle('hidden');
+      });
+      document.getElementById('cancel-contact-btn').addEventListener('click', () => document.getElementById('contact-form').classList.add('hidden'));
+      document.getElementById('contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('contact-edit-id').value;
+        const name = document.getElementById('contact-name-input').value.trim();
+        const cc = document.getElementById('contact-country-input').value;
+        const norm = normalizeWhatsAppPhone(document.getElementById('contact-phone-input').value, cc);
+        if (norm.length < 9) { showToast('من فضلك أدخلي رقم واتساب صحيح', 'warning'); return; }
+        if (editId) {
+          const c = state.contacts.find(x => x.id === editId);
+          if (c) { c.name = name; c.phone = norm; }
+          showToast('تم تحديث الرقم', 'success');
+        } else {
+          const c = { id: uid('c'), name, phone: norm };
+          state.contacts.push(c); state.selectedContactId = c.id;
+          showToast('تم حفظ جهة الاتصال بصيغة واتساب الصحيحة', 'success');
+        }
+        saveState(); e.target.reset(); document.getElementById('contact-edit-id').value = '';
+        document.getElementById('contact-form').classList.add('hidden');
+        renderContacts();
+      });
+
+      document.getElementById('contacts-grid').addEventListener('click', e => {
+        const del = e.target.closest('[data-del-contact]');
+        const edit = e.target.closest('[data-edit-contact]');
+        if (del) {
+          e.stopPropagation();
+          state.contacts = state.contacts.filter(c => c.id !== del.dataset.delContact);
+          if (state.selectedContactId === del.dataset.delContact) state.selectedContactId = state.contacts[0]?.id || null;
+          saveState(); renderContacts(); return;
+        }
+        if (edit) {
+          e.stopPropagation();
+          const c = state.contacts.find(x => x.id === edit.dataset.editContact);
+          if (!c) return;
+          document.getElementById('contact-edit-id').value = c.id;
+          document.getElementById('contact-name-input').value = c.name;
+          document.getElementById('contact-country-input').value = '';
+          document.getElementById('contact-phone-input').value = c.phone;
+          updatePhoneHint();
+          document.getElementById('contact-form').classList.remove('hidden');
+          return;
+        }
+        const chip = e.target.closest('[data-select-contact]');
+        if (chip) { state.selectedContactId = chip.dataset.selectContact; renderContacts(); }
+      });
+
+      document.getElementById('cofocus-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const contact = state.contacts.find(c => c.id === state.selectedContactId);
+        if (!contact) { showToast('اختاري جهة اتصال أولاً', 'warning'); return; }
+        const session = {
+          id: uid('cf'),
+          roomCode: 'MOZ-' + Math.floor(100 + Math.random() * 900),
+          contactName: contact.name,
+          contactPhone: normalizeWhatsAppPhone(contact.phone, '20'),
+          topic: document.getElementById('cofocus-topic').value.trim(),
+          duration: parseInt(document.getElementById('cofocus-duration').value, 10),
+          date: document.getElementById('cofocus-date').value,
+          time: document.getElementById('cofocus-time').value
+        };
+        state.cofocusSessions.unshift(session);
+        saveState(); document.getElementById('cofocus-topic').value = '';
+        renderCofocusSessions(); renderDashboard();
+        openWhatsAppModal(session);
+      });
+
+      document.addEventListener('click', e => {
+        const copyLinkBtn = e.target.closest('[data-copy-room-link]');
+        if (copyLinkBtn) {
+          const cf = state.cofocusSessions.find(s => s.id === copyLinkBtn.dataset.copyRoomLink);
+          if (cf) {
+            const info = buildRoomJoinUrl(cf);
+            if (info.url) copyTextSafe(info.url, 'تم نسخ رابط دخول الغرفة — ابعتيه لشريكتك!');
+            else {
+              copyTextSafe(`كود الغرفة: #${info.code}`, 'نسخنا كود الغرفة! لرابط قابل للضغط أضيفي رابط التطبيق المنشور في «Gemini والمزامنة».');
+            }
+          }
+          return;
+        }
+        const waBtn = e.target.closest('[data-open-wa]');
+        if (waBtn) {
+          const cf = state.cofocusSessions.find(s => s.id === waBtn.dataset.openWa);
+          if (cf) openWhatsAppModal(cf);
+        }
+      });
+
+      document.getElementById('cofocus-sessions-list').addEventListener('click', e => {
+        const j = e.target.closest('[data-join-room]'), d = e.target.closest('[data-del-session]');
+        if (j) enterCofocusRoom(j.dataset.joinRoom);
+        if (d) { state.cofocusSessions = state.cofocusSessions.filter(s => s.id !== d.dataset.delSession); saveState(); renderCofocusSessions(); renderDashboard(); }
+      });
+      document.getElementById('leave-room-btn').addEventListener('click', () => { stopRoomPolling(); document.getElementById('active-cofocus-room').classList.add('hidden'); });
+      document.querySelectorAll('.room-react-btn').forEach(b => b.addEventListener('click', () => {
+        const f = document.getElementById('room-feed'), d = document.createElement('div'); d.textContent = `${state.userName || 'أنتِ'}: ${b.dataset.msg}`; f.appendChild(d); f.scrollTop = f.scrollHeight; pushRoomMessage(b.dataset.msg);
+      }));
+
+      // Dashboard quick actions
+      document.getElementById('log-quick-session-btn').addEventListener('click', () => {
+        state.todayFocusMins += 25; state.weeklyFocus[5] = (state.weeklyFocus[5] || 0) + 25; saveState(); renderDashboard(); showToast('تم إضافة 25 دقيقة', 'success');
+      });
+      document.getElementById('next-tip-btn').addEventListener('click', () => { currentTipIdx = (currentTipIdx + 1) % STUDY_TIPS.length; document.getElementById('daily-tip-text').textContent = STUDY_TIPS[currentTipIdx]; });
+      document.getElementById('quick-task-form').addEventListener('submit', e => {
+        e.preventDefault(); const inp = document.getElementById('quick-task-input'); if (!inp.value.trim()) return;
+        state.tasks.unshift({ id: uid('t'), text: inp.value.trim(), done: false }); inp.value = ''; saveState(); renderDashboard();
+      });
+      document.getElementById('quick-tasks-list').addEventListener('click', e => {
+        if (e.target.dataset.toggleTask) { const t = state.tasks.find(x => x.id === e.target.dataset.toggleTask); if (t) t.done = !t.done; saveState(); renderDashboard(); }
+        const d = e.target.closest('[data-del-task]'); if (d) { state.tasks = state.tasks.filter(x => x.id !== d.dataset.delTask); saveState(); renderDashboard(); }
+      });
+
+      // Notebook subtabs & events
+      document.querySelectorAll('[data-nb-tab]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-nb-tab]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.nb-view').forEach(v => v.classList.add('hidden'));
+        document.getElementById('nb-view-' + b.dataset.nbTab).classList.remove('hidden');
+      }));
+      document.getElementById('add-source-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.sources.push({ id: uid('src'), title: document.getElementById('source-title-input').value.trim(), type: document.getElementById('source-type-input').value, content: document.getElementById('source-content-input').value.trim(), active: true });
+        saveState(); e.target.reset(); document.getElementById('modal-source').classList.add('hidden'); renderSources(); renderDashboard(); showToast('تم إضافة المصدر', 'success');
+      });
+      document.getElementById('upload-source-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { state.sources.push({ id: uid('src'), title: f.name.replace(/\.[^.]+$/, ''), type: 'ملف مرفوع', content: String(r.result || '').slice(0, 8000), active: true }); saveState(); renderSources(); renderDashboard(); showToast('تم رفع الملف', 'success'); }; r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('sources-list').addEventListener('click', e => {
+        if (e.target.dataset.toggleSource) { const s = state.sources.find(x => x.id === e.target.dataset.toggleSource); if (s) s.active = !s.active; saveState(); renderSources(); }
+        const d = e.target.closest('[data-del-source]'); if (d) { state.sources = state.sources.filter(x => x.id !== d.dataset.delSource); saveState(); renderSources(); renderDashboard(); }
+      });
+      document.getElementById('toggle-all-sources-btn').addEventListener('click', () => { const all = state.sources.every(s => s.active); state.sources.forEach(s => s.active = !all); saveState(); renderSources(); });
+      document.getElementById('nb-chat-form').addEventListener('submit', async e => {
+        e.preventDefault(); const inp = document.getElementById('nb-chat-input'), q = inp.value.trim(); if (!q) return;
+        state.chatMessages.push({ id: uid('m'), role: 'user', text: q });
+        const pendingId = uid('m');
+        if (isGeminiConnected()) state.chatMessages.push({ id: pendingId, role: 'assistant', text: 'جاري التفكير عبر Google Gemini...', citations: [] });
+        inp.value = ''; renderChat();
+        const rep = await askNotebookWithGemini(q);
+        state.chatMessages = state.chatMessages.filter(m => m.id !== pendingId);
+        state.chatMessages.push({ id: uid('m'), role: 'assistant', text: rep.text, citations: rep.citations });
+        saveState(); renderChat();
+      });
+      document.querySelectorAll('.nb-prompt-chip').forEach(b => b.addEventListener('click', () => { document.getElementById('nb-chat-input').value = b.dataset.prompt; document.getElementById('nb-chat-form').dispatchEvent(new Event('submit')); }));
+      document.getElementById('refresh-guide-btn').addEventListener('click', generateStudyGuideWithGemini);
+      function addTextToStickyNotes(rawText, color = 'yellow') {
+        const clean = String(rawText || '').replace(/\*\*/g, '').trim();
+        if (!clean) return;
+        const offset = (state.stickyNotes.length % 6) * 28;
+        state.stickyNotes.unshift({
+          id: uid('sn'),
+          text: clean.slice(0, 500),
+          color,
+          x: 24 + offset,
+          y: 24 + offset,
+          pinned: false
+        });
+        saveState();
+        renderStickyNotes();
+        renderDashboard();
+        showToast('تم حفظ النص في لوحة الستيكي نوتس! 📌', 'success');
+      }
+      document.getElementById('nb-chat-messages').addEventListener('click', e => {
+        const btn = e.target.closest('[data-save-msg-note]');
+        if (!btn) return;
+        const msg = state.chatMessages.find(m => m.id === btn.dataset.saveMsgNote);
+        if (msg) addTextToStickyNotes(msg.text, 'yellow');
+      });
+      document.getElementById('save-guide-note-btn').addEventListener('click', () => {
+        const txt = document.getElementById('nb-guide-content').innerText;
+        addTextToStickyNotes(txt, 'green');
+      });
+      document.getElementById('copy-guide-btn').addEventListener('click', () => copyTextSafe(document.getElementById('nb-guide-content').innerText, 'تم نسخ الدليل'));
+      document.getElementById('audio-play-btn').addEventListener('click', playAudioOverview);
+      document.getElementById('audio-pause-btn').addEventListener('click', () => { if ('speechSynthesis' in window) { window.speechSynthesis.pause(); document.getElementById('audio-status').textContent = 'موقوف'; } });
+      document.getElementById('audio-stop-btn').addEventListener('click', () => { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); document.getElementById('audio-status').textContent = 'جاهز'; } });
+
+      // Flashcards & Quiz
+      document.getElementById('flashcard-stage').addEventListener('click', () => { fcFlipped = !fcFlipped; renderFlashcards(); });
+      document.getElementById('fc-prev-btn').addEventListener('click', () => { fcIndex--; fcFlipped = false; renderFlashcards(); });
+      document.getElementById('fc-next-btn').addEventListener('click', () => { fcIndex++; fcFlipped = false; renderFlashcards(); });
+      document.getElementById('fc-master-btn').addEventListener('click', () => { if (!state.flashcards.length) return; state.flashcards[fcIndex].status = 'mastered'; saveState(); fcIndex++; fcFlipped = false; renderFlashcards(); });
+      document.getElementById('fc-review-btn').addEventListener('click', () => { if (!state.flashcards.length) return; state.flashcards[fcIndex].status = 'pending'; saveState(); fcIndex++; fcFlipped = false; renderFlashcards(); });
+      document.getElementById('fc-delete-btn').addEventListener('click', () => { if (!state.flashcards.length) return; state.flashcards.splice(fcIndex, 1); saveState(); fcFlipped = false; renderFlashcards(); });
+      document.getElementById('fc-generate-btn').addEventListener('click', generateFlashcardsWithGemini);
+      document.getElementById('add-flashcard-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.flashcards.push({ id: uid('fc'), front: document.getElementById('fc-front-input').value.trim(), back: document.getElementById('fc-back-input').value.trim(), tag: document.getElementById('fc-tag-input').value.trim() || 'عام', status: 'pending' });
+        saveState(); e.target.reset(); document.getElementById('modal-flashcard').classList.add('hidden'); fcIndex = state.flashcards.length - 1; fcFlipped = false; renderFlashcards(); renderDashboard();
+      });
+      document.getElementById('quiz-generate-btn').addEventListener('click', generateQuizWithGemini);
+      document.getElementById('quiz-container').addEventListener('click', e => {
+        const b = e.target.closest('[data-quiz-q]'); if (!b) return;
+        const qi = +b.dataset.quizQ, oi = +b.dataset.quizOpt; if (currentQuiz[qi].answered !== null) return;
+        currentQuiz[qi].answered = currentQuiz[qi].options[oi]; renderQuiz();
+      });
+
+      // Timer & Ambient
+      document.querySelectorAll('.timer-mode-btn').forEach(b => b.addEventListener('click', () => setTimerMode(b.dataset.mode)));
+      document.getElementById('timer-start-btn').addEventListener('click', toggleTimer);
+      document.getElementById('timer-reset-btn').addEventListener('click', () => setTimerMode(timerMode));
+      document.getElementById('timer-finish-btn').addEventListener('click', completeFocusSession);
+      document.querySelectorAll('.ambient-btn').forEach(b => b.addEventListener('click', () => setAmbientSound(b.dataset.sound)));
+      document.getElementById('ambient-volume').addEventListener('input', e => { if (ambGain) ambGain.gain.value = parseFloat(e.target.value); });
+
+      // Plan
+      document.querySelectorAll('[data-plan-tab]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-plan-tab]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.plan-view').forEach(v => v.classList.add('hidden'));
+        document.getElementById('plan-view-' + b.dataset.planTab).classList.remove('hidden');
+      }));
+      document.getElementById('add-subject-form').addEventListener('submit', e => { e.preventDefault(); state.subjects.push({ id: uid('sub'), name: document.getElementById('subject-name-input').value.trim(), color: document.getElementById('subject-color-input').value, lessons: [] }); saveState(); e.target.reset(); renderCurriculum(); renderDashboard(); });
+      document.getElementById('curriculum-list').addEventListener('submit', e => {
+        const f = e.target.closest('[data-add-lesson-form]'); if (!f) return; e.preventDefault();
+        const s = state.subjects.find(x => x.id === f.dataset.addLessonForm); const inp = f.querySelector('input');
+        if (s && inp.value.trim()) { s.lessons.push({ id: uid('l'), title: inp.value.trim(), done: false }); saveState(); renderCurriculum(); renderDashboard(); }
+      });
+      document.getElementById('curriculum-list').addEventListener('click', e => {
+        const ds = e.target.closest('[data-del-subject]'); if (ds) { state.subjects = state.subjects.filter(s => s.id !== ds.dataset.delSubject); saveState(); renderCurriculum(); renderDashboard(); return; }
+        if (e.target.dataset.toggleLesson) { const [sid, lid] = e.target.dataset.toggleLesson.split('|'); const l = state.subjects.find(s => s.id === sid)?.lessons.find(x => x.id === lid); if (l) l.done = !l.done; saveState(); renderCurriculum(); renderDashboard(); }
+        if (e.target.dataset.delLesson) { const [sid, lid] = e.target.dataset.delLesson.split('|'); const s = state.subjects.find(s => s.id === sid); if (s) s.lessons = s.lessons.filter(x => x.id !== lid); saveState(); renderCurriculum(); renderDashboard(); }
+      });
+      document.getElementById('add-schedule-form').addEventListener('submit', e => {
+        e.preventDefault(); state.schedule.push({ id: uid('sc'), day: document.getElementById('sched-day').value, time: document.getElementById('sched-time').value, title: document.getElementById('sched-title').value.trim(), duration: document.getElementById('sched-duration').value });
+        saveState(); document.getElementById('sched-title').value = ''; renderSchedule();
+      });
+      document.getElementById('weekly-schedule-grid').addEventListener('click', e => { if (e.target.dataset.delSched) { state.schedule = state.schedule.filter(x => x.id !== e.target.dataset.delSched); saveState(); renderSchedule(); } });
+      document.getElementById('add-exam-form').addEventListener('submit', e => { e.preventDefault(); state.exams.push({ id: uid('ex'), title: document.getElementById('exam-title-input').value.trim(), date: document.getElementById('exam-date-input').value }); saveState(); document.getElementById('exam-title-input').value = ''; renderExams(); renderDashboard(); });
+      document.getElementById('exams-list').addEventListener('click', e => { if (e.target.dataset.delExam) { state.exams = state.exams.filter(x => x.id !== e.target.dataset.delExam); saveState(); renderExams(); renderDashboard(); } });
+      document.getElementById('save-goal-btn').addEventListener('click', () => { const v = parseInt(document.getElementById('daily-goal-input').value, 10); if (v >= 15 && v <= 720) { state.dailyGoalMins = v; saveState(); renderDashboard(); showToast('تم تحديث الهدف', 'success'); } });
+
+      // Whiteboard toolbar
+      document.querySelectorAll('.wb-tool').forEach(b => b.addEventListener('click', () => { wbTool = b.dataset.tool; document.querySelectorAll('.wb-tool').forEach(x => x.classList.toggle('active', x === b)); }));
+      document.querySelectorAll('.wb-color').forEach(b => b.addEventListener('click', () => { wbColor = b.dataset.color; document.getElementById('wb-color-picker').value = wbColor; document.querySelectorAll('.wb-color').forEach(x => x.classList.remove('ring-2', 'ring-offset-2', 'ring-terra')); b.classList.add('ring-2', 'ring-offset-2', 'ring-terra'); }));
+      document.getElementById('wb-color-picker').addEventListener('input', e => wbColor = e.target.value);
+      document.getElementById('wb-size').addEventListener('input', e => { wbSize = +e.target.value; document.getElementById('wb-size-val').textContent = wbSize; });
+      document.getElementById('wb-bg-select').addEventListener('change', e => { const c = document.getElementById('wb-container'); c.classList.remove('wb-bg-grid', 'wb-bg-dots', 'wb-bg-lines'); if (e.target.value !== 'plain') c.classList.add('wb-bg-' + e.target.value); });
+      document.getElementById('wb-undo-btn').addEventListener('click', () => { if (!wbHistory.length) return; const img = new Image(); img.onload = () => { wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height); wbCtx.drawImage(img, 0, 0); }; img.src = wbHistory.pop(); });
+      document.getElementById('wb-clear-btn').addEventListener('click', () => { wbHistory.push(wbCanvas.toDataURL()); wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height); });
+      document.getElementById('wb-save-btn').addEventListener('click', () => { const out = document.createElement('canvas'); out.width = wbCanvas.width; out.height = wbCanvas.height; const o = out.getContext('2d'); o.fillStyle = '#FFFDF9'; o.fillRect(0, 0, out.width, out.height); o.drawImage(wbCanvas, 0, 0); const a = document.createElement('a'); a.download = `whiteboard-${getDefaultDateOffset(0)}.png`; a.href = out.toDataURL('image/png'); a.click(); showToast('تم حفظ السبورة', 'success'); });
+
+      // Sticky Notes
+      document.querySelectorAll('.new-note-color').forEach(b => b.addEventListener('click', () => { selectedNoteColor = b.dataset.color; document.querySelectorAll('.new-note-color').forEach(x => x.classList.remove('ring-2', 'ring-forest')); b.classList.add('ring-2', 'ring-forest'); }));
+      document.getElementById('add-sticky-btn').addEventListener('click', () => { const o = (state.stickyNotes.length % 6) * 26; state.stickyNotes.unshift({ id: uid('sn'), text: 'ملاحظة جديدة...', color: selectedNoteColor, x: 24 + o, y: 24 + o, pinned: false }); saveState(); renderStickyNotes(); renderDashboard(); });
+      document.getElementById('notes-search').addEventListener('input', renderStickyNotes);
+      document.getElementById('toggle-notes-layout-btn').addEventListener('click', () => { state.notesLayout = state.notesLayout === 'grid' ? 'board' : 'grid'; saveState(); renderStickyNotes(); });
+      document.getElementById('sticky-board').addEventListener('click', e => {
+        const d = e.target.closest('[data-del-note]'), p = e.target.closest('[data-pin-note]');
+        if (d) { state.stickyNotes = state.stickyNotes.filter(n => n.id !== d.dataset.delNote); saveState(); renderStickyNotes(); renderDashboard(); }
+        if (p) { const n = state.stickyNotes.find(x => x.id === p.dataset.pinNote); if (n) n.pinned = !n.pinned; saveState(); renderStickyNotes(); }
+      });
+      updateCloudIndicators();
+      const openSettingsModal = () => {
+        document.getElementById('setting-gemini-key').value = state.geminiKey || '';
+        document.getElementById('setting-gemini-model').value = state.geminiModel || 'gemini-2.5-flash';
+        document.getElementById('setting-firebase-url').value = state.firebaseUrl || '';
+        document.getElementById('setting-app-url').value = state.appBaseUrl || '';
+        document.getElementById('setting-user-name').value = state.userName || '';
+        updateCloudIndicators();
+        document.getElementById('modal-settings').classList.remove('hidden');
+        lucide.createIcons();
+      };
+      document.getElementById('nb-gemini-status-btn').addEventListener('click', openSettingsModal);
+      document.getElementById('settings-btn').addEventListener('click', () => {
+        document.getElementById('setting-gemini-key').value = state.geminiKey || '';
+        document.getElementById('setting-gemini-model').value = state.geminiModel || 'gemini-2.5-flash';
+        document.getElementById('setting-firebase-url').value = state.firebaseUrl || '';
+        document.getElementById('setting-app-url').value = state.appBaseUrl || '';
+        document.getElementById('setting-user-name').value = state.userName || '';
+        updateCloudIndicators();
+        document.getElementById('modal-settings').classList.remove('hidden');
+        lucide.createIcons();
+      });
+      document.querySelectorAll('[data-settings-tab]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-settings-tab]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.settings-view').forEach(v => v.classList.add('hidden'));
+        if (b.dataset.settingsTab === 'config') document.getElementById('settings-form').classList.remove('hidden');
+        else document.getElementById('settings-guide-view').classList.remove('hidden');
+      }));
+      document.getElementById('settings-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.geminiKey = document.getElementById('setting-gemini-key').value.trim();
+        state.geminiModel = document.getElementById('setting-gemini-model').value;
+        state.firebaseUrl = document.getElementById('setting-firebase-url').value.trim();
+        state.appBaseUrl = document.getElementById('setting-app-url').value.trim();
+        state.userName = document.getElementById('setting-user-name').value.trim() || 'أنا';
+        saveState(); updateCloudIndicators();
+        document.getElementById('modal-settings').classList.add('hidden');
+        showToast('تم حفظ إعدادات Gemini والمزامنة!', 'success');
+      });
+      document.getElementById('clear-settings-btn').addEventListener('click', () => {
+        state.geminiKey = ''; state.firebaseUrl = '';
+        document.getElementById('setting-gemini-key').value = '';
+        document.getElementById('setting-firebase-url').value = '';
+        saveState(); updateCloudIndicators(); showToast('تم مسح المفاتيح');
+      });
+      document.getElementById('test-gemini-btn').addEventListener('click', async () => {
+        state.geminiKey = document.getElementById('setting-gemini-key').value.trim();
+        state.geminiModel = document.getElementById('setting-gemini-model').value;
+        if (!isGeminiConnected()) return showToast('أدخلي مفتاح Gemini أولاً', 'warning');
+        showToast('جاري اختبار الاتصال بـ Gemini...');
+        try {
+          const r = await callGemini('قل فقط: متصل بنجاح');
+          updateCloudIndicators();
+          showToast('Gemini يعمل: ' + r.slice(0, 30), 'success');
+        } catch (err) {
+          showToast('خطأ Gemini: ' + (err.message || 'تأكدي من المفتاح').slice(0, 80), 'error');
+        }
+      });
+      document.getElementById('test-firebase-btn').addEventListener('click', async () => {
+        state.firebaseUrl = document.getElementById('setting-firebase-url').value.trim();
+        if (!isFirebaseConnected()) return showToast('أدخلي رابط Firebase صحيح ينتهي بـ firebaseio.com أو firebasedatabase.app', 'warning');
+        try {
+          const res = await fetch(state.firebaseUrl.replace(/\/+$/, '') + '/.json?shallow=true');
+          if (!res.ok) throw new Error();
+          updateCloudIndicators();
+          showToast('تم الاتصال بقاعدة بيانات Firebase بنجاح!', 'success');
+        } catch {
+          showToast('تعذر الاتصال بـ Firebase — تأكدي من تفعيل Test Mode وصحة الرابط', 'error');
+        }
+      });
+      document.getElementById('copy-active-room-link-btn').addEventListener('click', () => {
+        if (!activeRoomCode) return;
+        const cf = state.cofocusSessions.find(s => (s.roomCode || '').toUpperCase() === activeRoomCode) || { roomCode: activeRoomCode, topic: 'جلسة تركيز مشتركة', duration: 50 };
+        const info = buildRoomJoinUrl(cf);
+        if (info.url) copyTextSafe(info.url, 'تم نسخ رابط دخول الغرفة المباشر!');
+        else copyTextSafe(`كود الغرفة: #${info.code}`, 'نسخنا كود الغرفة — لرابط مباشر أضيفي رابط التطبيق المنشور في الإعدادات.');
+      });
+      // Auto-join room from URL parameter (?room=MOZ-482&topic=...&dur=50)
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const urlRoom = sp.get('room');
+        if (urlRoom) {
+          const urlTopic = sp.get('topic') || ('غرفة مشتركة ' + urlRoom.toUpperCase());
+          const urlDur = parseInt(sp.get('dur') || '50', 10);
+          switchTab('focus');
+          const exists = state.cofocusSessions.find(s => (s.roomCode || '').toUpperCase() === urlRoom.toUpperCase());
+          if (!exists) {
+            state.cofocusSessions.unshift({
+              id: uid('cf'),
+              roomCode: urlRoom.toUpperCase(),
+              contactName: 'شريكة المذاكرة',
+              contactPhone: '',
+              topic: urlTopic,
+              date: getDefaultDateOffset(0),
+              time: new Date().toTimeString().slice(0, 5),
+              duration: urlDur
+            });
+            saveState(); renderCofocusSessions();
+          }
+          enterCofocusRoom(null, urlRoom.toUpperCase());
+          showToast(`تم الانضمام تلقائياً لغرفة #${urlRoom.toUpperCase()}`, 'success');
+        }
+      } catch (e) {}
+      document.getElementById('join-by-code-btn').addEventListener('click', () => {
+        const code = document.getElementById('join-room-code-input').value.trim().toUpperCase();
+        if (!code) return showToast('أدخلي كود الغرفة أولاً', 'warning');
+        enterCofocusRoom(null, code);
+      });
+      document.getElementById('sticky-board').addEventListener('input', e => { if (e.target.dataset.editNote) { const n = state.stickyNotes.find(x => x.id === e.target.dataset.editNote); if (n) { n.text = e.target.value; saveState(); } } });
+    });
+  </script>
+</body>
+</html>
